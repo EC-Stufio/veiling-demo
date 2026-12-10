@@ -26,6 +26,7 @@
     --kaart: #ffffff;
     --heet: #d9480f;
     --goed: #15803d;
+    --op: #fff; /* tekst op de huiskleur: wit, of donker bij een lichte kleur */
     --veer: cubic-bezier(.2, 1.4, .4, 1);
     --zacht: cubic-bezier(.4, 0, .2, 1);
   }
@@ -86,21 +87,30 @@
   .statusbar svg { height: 12px; }
 
   /* ---------- de app zelf ---------- */
-  .top { flex: none; display: flex; align-items: center; gap: 11px; padding: 6px 18px 10px; }
+  /* De kop van de app: de huiskleur als vlak, de naam als woordmerk, het zoekvak half eroverheen. */
+  .masthead { flex: none; position: relative; z-index: 1; margin-bottom: 36px; color: var(--op); border-radius: 0 0 30px 30px; background: linear-gradient(155deg, color-mix(in srgb, var(--merk) 84%, #fff), var(--merk) 46%, var(--merk-donker)); box-shadow: 0 12px 26px color-mix(in srgb, var(--merk) 26%, transparent); }
+  .masthead::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: radial-gradient(260px 170px at 92% -12%, rgba(255,255,255,.24), transparent 70%), radial-gradient(200px 130px at -4% 112%, rgba(0,0,0,.16), transparent 70%); }
+  .top { position: relative; display: flex; align-items: center; gap: 12px; padding: 6px 20px 0; }
   .logo { flex: none; width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; font-weight: 800; font-size: 19px; color: #fff; background: linear-gradient(145deg, var(--merk), var(--merk-donker)); box-shadow: 0 6px 14px color-mix(in srgb, var(--merk) 35%, transparent); }
-  .brand { flex: 1; min-width: 0; font-weight: 700; font-size: 17px; line-height: 1.15; letter-spacing: -.01em; overflow-wrap: anywhere; }
-  .brand small { display: block; font-weight: 500; font-size: 12px; color: var(--grijs); letter-spacing: 0; }
-  .bell { position: relative; width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; background: var(--kaart); box-shadow: 0 1px 0 var(--lijn); }
+  .mark { flex: none; width: 46px; height: 46px; overflow: hidden; border-radius: 13px; box-shadow: 0 0 0 2px rgba(255,255,255,.6), 0 6px 14px rgba(0,0,0,.2); }
+  .mark:empty { display: none; }
+  .mark img, .logo img { display: block; width: 100%; height: 100%; }
+  .logo.has-logo { overflow: hidden; background: none; }
+  .brand { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  .brand b { display: block; font-size: 25px; font-weight: 800; line-height: 1.08; letter-spacing: -.025em; }
+  .brand small { display: block; margin-top: 4px; font-size: 10.500px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; opacity: .78; }
+  .bell { position: relative; flex: none; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; color: inherit; background: rgba(255,255,255,.17); box-shadow: inset 0 0 0 1px rgba(255,255,255,.2); transition: transform .16s var(--zacht); }
+  .bell:active { transform: scale(.92); }
   .bell svg { width: 21px; height: 21px; }
   .bell.ring svg { animation: ring .7s var(--zacht); transform-origin: 50% 10%; }
   .dot { position: absolute; top: 7px; right: 7px; min-width: 17px; height: 17px; padding: 0 4px; border-radius: 9px; font-size: 11px; font-weight: 700; line-height: 17px; text-align: center; color: #fff; background: var(--heet); transform: scale(0); transition: transform .28s var(--veer); }
   .dot.on { transform: scale(1); }
 
-  .search { flex: none; position: relative; margin: 0 18px 10px; }
-  .search svg { position: absolute; left: 14px; top: 13px; width: 19px; height: 19px; color: var(--grijs); pointer-events: none; }
-  .search input { width: 100%; height: 46px; padding: 0 14px 0 42px; border: 0; border-radius: 14px; font: inherit; font-size: 16px; color: var(--inkt); background: var(--kaart); box-shadow: 0 1px 0 var(--lijn); outline: none; transition: box-shadow .2s var(--zacht); }
+  .search { display: block; position: relative; z-index: 2; margin: 18px 18px -25px; color: var(--inkt); }
+  .search svg { position: absolute; left: 15px; top: 15px; width: 20px; height: 20px; color: var(--grijs); pointer-events: none; }
+  .search input { width: 100%; height: 50px; padding: 0 14px 0 44px; border: 0; border-radius: 17px; font: inherit; font-size: 16px; color: var(--inkt); background: var(--kaart); box-shadow: 0 12px 26px rgba(30,25,10,.16), 0 0 0 1px rgba(0,0,0,.03); outline: none; transition: box-shadow .2s var(--zacht); }
   .search input::placeholder { color: #9a9ea8; }
-  .search input:focus { box-shadow: 0 0 0 2px var(--merk); }
+  .search input:focus { box-shadow: 0 12px 26px rgba(30,25,10,.16), 0 0 0 2px var(--merk); }
   .chips { flex: none; display: flex; gap: 8px; padding: 2px 18px 12px; overflow-x: auto; scrollbar-width: none; }
   .chips::-webkit-scrollbar { display: none; }
   .chip { flex: none; white-space: nowrap; }
@@ -306,7 +316,7 @@
     .pitch, .island, .statusbar { display: none; }
     .phone { width: 100%; height: 100dvh; padding: 0; border-radius: 0; box-shadow: none; }
     .app { border-radius: 0; }
-    .top { padding-top: calc(12px + env(safe-area-inset-top)); }
+    .top { padding-top: calc(16px + env(safe-area-inset-top)); }
     .tabbar { padding-bottom: calc(10px + env(safe-area-inset-bottom)); }
     .sheet { border-radius: 28px 28px 0 0; }
     .push { top: calc(10px + env(safe-area-inset-top)); }
@@ -339,14 +349,15 @@
   <div class="phone">
     <div class="app" id="app">
       <div class="island"></div>
+      <div class="masthead">
       <div class="statusbar"><span>9:41</span><span>
         <svg viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2.5" width="3" height="9.5" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
         <svg viewBox="0 0 26 12" fill="none" stroke="currentColor"><rect x=".5" y=".5" width="22" height="11" rx="3.5" opacity=".4"/><rect x="2" y="2" width="16" height="8" rx="2" fill="currentColor" stroke="none"/><path d="M24.5 4v4" stroke-width="1.6" stroke-linecap="round" opacity=".5"/></svg>
       </span></div>
 
       <header class="top">
-        <div class="logo" data-initial></div>
-        <div class="brand"><span data-brand></span><small>Online veilingen</small></div>
+        <span class="mark" data-mark></span>
+        <div class="brand"><b data-brand-main></b><small data-brand-rest></small></div>
         <button class="bell" id="bell" aria-label="Meldingen">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>
           <span class="dot" id="bellDot"></span>
@@ -357,6 +368,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.600-3.600"/></svg>
         <input id="search" type="search" placeholder="Zoek in kavels" autocomplete="off" aria-label="Zoek in kavels">
       </label>
+      </div>
 
       <div class="chips" id="chips">
         <button class="chip on" data-filter="all">Alle</button>
@@ -472,6 +484,12 @@ const KORT = {
 const kort = [...params.keys()].find((key) => !['bedrijf', 'kleur', 'plaats', 't', 'v'].includes(key) && params.get(key) === '');
 if (params.get('bedrijf')) DEMO.bedrijf = params.get('bedrijf').slice(0, 60);
 else if (kort) DEMO.bedrijf = (KORT[kort.toLowerCase()] || kort).slice(0, 60);
+// Van een bedrijf waarvan we het kennen: hun eigen kleur en hun eigen icoon (van hun website).
+const HUISSTIJL = {
+  derksen: { kleur: '#c22130', logo: 'data:image/png;base64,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' },
+};
+const stijl = kort && !params.get('bedrijf') ? HUISSTIJL[kort.toLowerCase()] : null;
+if (stijl) Object.assign(DEMO, { kleur: stijl.kleur, logo: stijl.logo, logoNaam: DEMO.bedrijf });
 if (params.get('plaats')) {
   DEMO.plaats = params.get('plaats').slice(0, 40);
   DEMO.kavels.forEach((k) => { delete k.plaats; delete k.plek; });
@@ -482,11 +500,34 @@ const KLEUREN = ['#0d6b58', '#1d4ed8', '#7a1f2b', '#c2410c', '#6d28d9', '#16181d
 let eigenNaam = params.get('bedrijf') || kort ? DEMO.bedrijf : '';
 
 // Zet naam en kleur overal neer, en in het adres, zodat de link die je deelt hetzelfde laat zien.
+// "Derksen Veilingbedrijf" wordt groot "Derksen" met klein "VEILINGBEDRIJF" eronder, zoals een logo.
+const SOORT = /^(veilinghuis|veilingbedrijf|veilingen|veiling|veilingmeesters?|auctions?|auctioneers|b\.?v\.?)$/i;
+function splitName(name) {
+  const words = name.trim().split(/\s+/);
+  const main = words.filter((word) => !SOORT.test(word)).join(' ');
+  const kind = words.filter((word) => SOORT.test(word)).join(' ');
+  return main.length >= 5 && kind ? [main, kind] : [name.trim(), 'Online veilingen'];
+}
+function readableOn(hex) {
+  const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.5 ? '#16181d' : '#fff';
+}
+const brandLogo = () => (DEMO.logo && DEMO.bedrijf === DEMO.logoNaam ? DEMO.logo : '');
 function applyBrand(name, color, from, keepAddress = false) {
   eigenNaam = String(name).slice(0, 60);
   DEMO.bedrijf = eigenNaam.trim() || STANDAARD;
   if (/^#[0-9a-f]{6}$/i.test(color)) DEMO.kleur = color.toLowerCase();
   document.documentElement.style.setProperty('--merk', DEMO.kleur);
+  document.documentElement.style.setProperty('--op', readableOn(DEMO.kleur));
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', DEMO.kleur);
+  const [main, kind] = splitName(DEMO.bedrijf);
+  document.querySelectorAll('[data-brand-main]').forEach((el) => (el.textContent = main));
+  document.querySelectorAll('[data-brand-rest]').forEach((el) => (el.textContent = kind));
+  // Het icoon van het bedrijf zelf, zolang de naam nog die van dat bedrijf is.
+  document.querySelectorAll('[data-mark]').forEach((el) => {
+    const img = brandLogo() ? Object.assign(new Image(), { src: brandLogo(), alt: '' }) : null;
+    el.replaceChildren(...(img ? [img] : []));
+  });
   document.title = `${DEMO.bedrijf} · app-demo van Stufio`;
   document.querySelectorAll('[data-brand]').forEach((el) => (el.textContent = DEMO.bedrijf));
   document.querySelectorAll('[data-initial]').forEach((el) => (el.textContent = DEMO.bedrijf.trim().charAt(0).toUpperCase()));
@@ -815,7 +856,8 @@ let pushTimer, toastTimer;
 function showPush(lot, kind) {
   pushLot = { id: lot.id, kind };
   const isWon = kind === 'won';
-  $('push').innerHTML = `<div class="logo">${esc(DEMO.bedrijf.trim().charAt(0).toUpperCase())}</div>
+  const mark = brandLogo() ? `<div class="logo has-logo"><img src="${brandLogo()}" alt=""></div>` : `<div class="logo">${esc(DEMO.bedrijf.trim().charAt(0).toUpperCase())}</div>`;
+  $('push').innerHTML = `${mark}
     <div class="txt"><b>${isWon ? 'Gefeliciteerd, gewonnen!' : 'Je bent overboden'} <span>nu</span></b>${esc(lot.titel)} ${isWon ? 'is van jou voor' : 'staat op'} ${euro(lot.bod)}.</div>
     <span class="go${isWon ? ' won' : ''}">${isWon ? 'Betaal' : 'Bied ' + euro(lot.bod + step(lot.bod))}</span>`;
   $('push').classList.add('on');
