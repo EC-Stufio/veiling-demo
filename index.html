@@ -47,19 +47,19 @@
   button { font: inherit; color: inherit; border: 0; background: none; padding: 0; cursor: pointer; }
 
   /* ---------- het podium om de telefoon heen ---------- */
-  .stage { min-height: 100%; display: flex; align-items: center; justify-content: center; gap: 72px; padding: 20px 32px; }
+  .stage { min-height: 100%; display: flex; align-items: center; justify-content: center; gap: 72px; padding: 8px 32px; }
   .pitch { max-width: 400px; color: #f4f2ee; }
   .pitch .tag { display: inline-block; font-size: 11px; letter-spacing: .16em; font-weight: 700; padding: 6px 10px; border-radius: 99px; background: rgba(255,255,255,.1); }
-  .pitch h1 { font-size: 34px; line-height: 1.08; letter-spacing: -.02em; margin: 12px 0 10px; overflow-wrap: anywhere; }
-  .pitch > p { font-size: 16px; line-height: 1.45; color: rgba(244,242,238,.74); margin: 0 0 18px; }
-  .pitch > p.sketch { margin: -6px 0 22px; padding: 10px 14px; border-left: 3px solid color-mix(in srgb, var(--merk) 55%, #fff); border-radius: 0 10px 10px 0; font-size: 14px; line-height: 1.45; color: rgba(244,242,238,.78); background: rgba(255,255,255,.05); }
+  .pitch h1 { font-size: 31px; line-height: 1.08; letter-spacing: -.02em; margin: 10px 0 8px; overflow-wrap: anywhere; }
+  .pitch > p { font-size: 15px; line-height: 1.42; color: rgba(244,242,238,.74); margin: 0 0 14px; }
+  .pitch > p.sketch { margin: -4px 0 14px; padding: 8px 12px; border-left: 3px solid color-mix(in srgb, var(--merk) 55%, #fff); border-radius: 0 10px 10px 0; font-size: 13px; line-height: 1.45; color: rgba(244,242,238,.78); background: rgba(255,255,255,.05); }
   .pitch > p.sketch b { color: #f4f2ee; }
-  .pitch ul { list-style: none; padding: 0; margin: 0 0 18px; display: grid; gap: 9px; }
-  .pitch li { display: flex; gap: 12px; align-items: flex-start; font-size: 15px; line-height: 1.35; }
+  .pitch ul { list-style: none; padding: 0; margin: 0 0 14px; display: grid; gap: 7px; }
+  .pitch li { display: flex; gap: 11px; align-items: flex-start; font-size: 14.5px; line-height: 1.32; }
   .pitch li svg { flex: none; width: 22px; height: 22px; margin-top: 1px; color: color-mix(in srgb, var(--merk) 45%, #fff); }
-  .tune { margin: 0 0 22px; padding: 16px; border-radius: 18px; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.13); }
+  .tune { margin: 0 0 14px; padding: 13px 15px; border-radius: 18px; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.13); }
   .tune h2 { margin: 0 0 4px; font-size: 15px; font-weight: 700; }
-  .tune p { margin: 0 0 12px; font-size: 13px; line-height: 1.4; color: rgba(244,242,238,.62); }
+  .tune p { margin: 0 0 9px; font-size: 13px; line-height: 1.4; color: rgba(244,242,238,.62); }
   .tune input[type=text] { width: 100%; height: 46px; padding: 0 13px; border-radius: 12px; border: 1px solid rgba(255,255,255,.18); font: inherit; font-size: 16px; color: #fff; background: rgba(0,0,0,.28); outline: none; transition: border-color .2s var(--zacht); }
   .tune input[type=text]:focus { border-color: #fff; }
   .tune input::placeholder { color: rgba(244,242,238,.45); }
@@ -90,7 +90,7 @@
   .acts { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px; }
   .act { display: flex; flex-direction: column; align-items: center; gap: 6px; }
   .act small { font-size: 12px; color: rgba(244,242,238,.6); }
-  .made { margin-top: 18px; font-size: 13px; color: rgba(244,242,238,.5); }
+  .made { margin-top: 12px; font-size: 13px; color: rgba(244,242,238,.5); }
   .made b { color: rgba(244,242,238,.82); font-weight: 600; }
   .made + .made { margin-top: 6px; font-size: 12px; }
   .made[hidden] { display: none; }
@@ -115,6 +115,9 @@
   .brand { flex: 1; min-width: 0; overflow-wrap: anywhere; }
   .brand b { display: block; font-size: 25px; font-weight: 800; line-height: 1.08; letter-spacing: -.025em; }
   .brand small { display: block; margin-top: 4px; font-size: 10.500px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; opacity: .78; }
+  .tunehead { display: none; flex: none; align-items: center; gap: 7px; height: 36px; padding: 0 12px 0 10px; border-radius: 99px; font-size: 13px; font-weight: 700; color: inherit; background: rgba(255,255,255,.17); box-shadow: inset 0 0 0 1px rgba(255,255,255,.22); transition: transform .16s var(--zacht); }
+  .tunehead:active { transform: scale(.94); }
+  .tunehead i { width: 13px; height: 13px; border-radius: 50%; background: conic-gradient(#ef4444, #f59e0b, #84cc16, #06b6d4, #3b82f6, #a855f7, #ef4444); box-shadow: 0 0 0 2px rgba(255,255,255,.7); }
   .bell { position: relative; flex: none; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; color: inherit; background: rgba(255,255,255,.17); box-shadow: inset 0 0 0 1px rgba(255,255,255,.2); transition: transform .16s var(--zacht); }
   .bell:active { transform: scale(.92); }
   .bell svg { width: 21px; height: 21px; }
@@ -127,10 +130,10 @@
   .search input { width: 100%; height: 50px; padding: 0 14px 0 44px; border: 0; border-radius: 17px; font: inherit; font-size: 16px; color: var(--inkt); background: var(--kaart); box-shadow: 0 1px 0 var(--lijn), 0 4px 12px rgba(30,25,10,.06); outline: none; transition: box-shadow .2s var(--zacht); }
   .search input::placeholder { color: #9a9ea8; }
   .search input:focus { box-shadow: 0 0 0 2px var(--merk); }
-  .chips { flex: none; display: flex; gap: 8px; padding: 2px 18px 12px; overflow-x: auto; scrollbar-width: none; }
+  .chips { flex: none; display: flex; gap: 6px; padding: 2px 18px 12px; overflow-x: auto; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 22px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 22px), transparent); }
   .chips::-webkit-scrollbar { display: none; }
   .chip { flex: none; white-space: nowrap; }
-  .chip { min-height: 44px; padding: 0 15px; border-radius: 99px; font-size: 14px; font-weight: 600; color: var(--grijs); background: var(--kaart); box-shadow: 0 1px 0 var(--lijn); transition: transform .16s var(--zacht), background .2s var(--zacht), color .2s var(--zacht); }
+  .chip { min-height: 44px; padding: 0 13px; border-radius: 99px; font-size: 13.5px; font-weight: 600; color: var(--grijs); background: var(--kaart); box-shadow: 0 1px 0 var(--lijn); transition: transform .16s var(--zacht), background .2s var(--zacht), color .2s var(--zacht); }
   .chip:active { transform: scale(.95); }
   .chip.on { color: #fff; background: var(--inkt); box-shadow: none; }
 
@@ -161,7 +164,8 @@
   .price.bump { animation: bump .42s var(--veer); }
   .clock { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 11px; border-radius: 99px; font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--inkt); background: var(--papier); white-space: nowrap; }
   .clock svg { width: 14px; height: 14px; }
-  .clock.hot { color: #fff; background: var(--heet); animation: pulse 1s ease-in-out infinite; }
+  /* Sluit bijna: donker met amber, zodat het opvalt naast elke huiskleur (ook rood). */
+  .clock.hot { color: #ffc53d; background: #16181d; animation: pulse 1s ease-in-out infinite; }
   .clock.won { color: #fff; background: var(--goed); }
   .clock.flash { animation: flash .6s var(--veer); }
   .state { display: inline-flex; align-items: center; gap: 6px; margin-top: 9px; font-size: 13px; font-weight: 600; }
@@ -195,7 +199,7 @@
   /* Het klokje ligt op de foto, linksonder. */
   .art .clock { position: absolute; left: 8px; bottom: 8px; height: 27px; padding: 0 10px; font-size: 12.5px; background: rgba(255,255,255,.95); box-shadow: 0 2px 8px rgba(0,0,0,.2); }
   .hero .art .clock { left: 12px; bottom: 12px; height: 31px; font-size: 14px; }
-  .art .clock.hot { background: var(--heet); }
+  .art .clock.hot { color: #ffc53d; background: #16181d; }
   .art .clock.won { background: var(--goed); }
   .hero .figures .state { margin: 0 0 6px; text-align: right; }
 
@@ -247,7 +251,9 @@
   .locate { padding-top: 7px; padding-bottom: 7px; line-height: 1.25; }
   .locate small { display: block; font-size: 12px; font-weight: 500; opacity: .8; }
   .locate.note { cursor: default; }
-  .scroll > .locate { margin: 0 0 12px; }
+  .locate.mini { display: inline-flex; width: auto; min-height: 34px; margin: 0 0 12px; padding: 5px 12px; border-radius: 99px; font-size: 12.5px; background: transparent; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--merk) 28%, transparent); }
+  .locate.mini svg { width: 15px; height: 15px; }
+  .locate.mini small { display: inline; font-size: 12px; }
   .title + .meta { margin-top: 3px; }
   .sheet .title { font-size: 21px; margin-top: 14px; }
   .sheet .text { margin: 9px 0 0; font-size: 14px; line-height: 1.5; color: var(--grijs); }
@@ -380,9 +386,9 @@
     .tabbar { padding-bottom: calc(10px + env(safe-area-inset-bottom)); }
     .sheet { border-radius: 28px 28px 0 0; }
     .push { top: calc(10px + env(safe-area-inset-top)); }
-    .fab { display: inline-flex; }
+    .tunehead { display: inline-flex; }
     .welcome { padding-top: calc(40px + env(safe-area-inset-top)); }
-    .toast { bottom: calc(146px + env(safe-area-inset-bottom)); }
+    .toast { bottom: calc(96px + env(safe-area-inset-bottom)); }
   }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
@@ -394,12 +400,13 @@
   <section class="pitch">
     <span class="tag">DEMO</span>
     <h1>De eigen app van <span data-brand></span></h1>
-    <p>Zo biedt een klant straks vanaf zijn telefoon. Probeer het zelf: tik op een kavel en bied mee.</p>
+    <p>Wij maken bieden zo makkelijk en zo aantrekkelijk mogelijk, zodat jullie klanten vaker en hoger bieden. Probeer het zelf: tik op een kavel en bied mee.</p>
     <p class="sketch"><b>Dit is nog lang niet de app die we voor jullie maken.</b> Het is een snelle schets om het idee te laten zien. De echte app maken we veel beter en helemaal op maat, met jullie eigen kavels, foto's en wensen.</p>
     <ul>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>Een melding op de telefoon zodra iemand is overboden</li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg>Opnieuw bieden met één tik, ook in de laatste minuut</li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>In jullie eigen huisstijl, in de App Store en in Google Play</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>Een melding zodra een bieder is overboden</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg>Bieden met één tik, ook vanuit de melding</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg>Een aftellende klok die uitnodigt om te bieden</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>Eigen huisstijl, in de App Store en Google Play</li>
     </ul>
     <div id="tuneDesk"></div>
     <div class="acts">
@@ -422,6 +429,7 @@
       <header class="top">
         <span class="mark" data-mark></span>
         <div class="brand"><b data-brand-main></b><small data-brand-rest></small></div>
+        <button class="tunehead" id="tuneBtn" aria-label="Pas de app aan"><i></i>Pas aan</button>
         <button class="bell" id="bell" aria-label="Meldingen">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>
           <span class="dot" id="bellDot"></span>
@@ -481,7 +489,6 @@
         <small>Een snelle schets van Stufio, nog lang niet de echte app.<br>Die maken we veel beter en helemaal op maat.</small>
       </section>
 
-      <button class="fab" id="tuneBtn"><i></i>Pas aan</button>
 
       <button class="push" id="push" aria-live="polite"></button>
       <div class="toast" id="toast" role="status"></div>
@@ -499,13 +506,29 @@
 //   schilderij: https://commons.wikimedia.org/wiki/File:Abraham_Storck_-_A_Dutch_harbour_scene.jpg · Abraham Storck · Public domain
 //   bus: https://commons.wikimedia.org/wiki/File:2024_Mercedes-Benz_Sprinter_311_CDI_(Argentina).jpg · Just a Man · CC BY 4.0
 //   machine: https://commons.wikimedia.org/wiki/File:La_Marzocco_-_Espressobryggare_-_Espresso_machine_-_Ystad_2026.jpg · Jonn Leffmann · CC BY 4.0
-const CREDITS = "Foto's via Wikimedia Commons: Kanderstegen (CC BY 3.0), Jonn Leffmann (CC BY 4.0), Just a Man (CC BY 4.0), The Metropolitan Museum of Art (CC0) en Abraham Storck (publiek domein).";
+//   zilver: https://commons.wikimedia.org/wiki/File:Pair_of_candlesticks_MET_142492.jpg · The Metropolitan Museum of Art · CC0
+//   vaas: https://commons.wikimedia.org/wiki/File:De_Paew_Faience_vase_with_cover.jpg · maker onbekend · CC0
+//   draaibank: https://commons.wikimedia.org/wiki/File:HwacheonCentreLathe_460x1000.jpg · Glenn McKechnie · CC BY-SA 3.0
+//   graver: https://commons.wikimedia.org/wiki/File:JCB_compact_excavator.JPG · High Contrast · CC BY 3.0 DE
+//   heftruck: https://commons.wikimedia.org/wiki/File:Dep%C3%B3sito_.png · San Luis Logística · CC BY-SA 4.0
+const MAKER = {
+  horloge: 'Kanderstegen (CC BY 3.0)', schilderij: 'Abraham Storck (publiek domein)', stoel: 'The Metropolitan Museum of Art (CC0)',
+  machine: 'Jonn Leffmann (CC BY 4.0)', bus: 'Just a Man (CC BY 4.0)', zilver: 'The Metropolitan Museum of Art (CC0)', vaas: 'maker onbekend (CC0)',
+  draaibank: 'Glenn McKechnie (CC BY-SA 3.0)', graver: 'High Contrast (CC BY 3.0 DE)', heftruck: 'San Luis Logística (CC BY-SA 4.0)',
+};
+// Alleen de makers van de foto's die in deze versie van de demo te zien zijn.
+const credits = () => `Foto's via Wikimedia Commons: ${[...new Set(DEMO.kavels.map((k) => MAKER[k.soort]).filter(Boolean))].join(', ')}.`;
 const FOTO = {
   horloge: ['fotos/horloge-0.jpg', 'fotos/horloge-1.jpg', 'fotos/horloge-2.jpg'],
   stoel: ['fotos/stoel-0.jpg', 'fotos/stoel-1.jpg', 'fotos/stoel-2.jpg'],
   schilderij: ['fotos/schilderij-0.jpg', 'fotos/schilderij-1.jpg', 'fotos/schilderij-2.jpg'],
   bus: ['fotos/bus-0.jpg', 'fotos/bus-1.jpg', 'fotos/bus-2.jpg'],
   machine: ['fotos/machine-0.jpg', 'fotos/machine-1.jpg', 'fotos/machine-2.jpg'],
+  zilver: ['fotos/zilver-0.jpg', 'fotos/zilver-1.jpg', 'fotos/zilver-2.jpg'],
+  vaas: ['fotos/vaas-0.jpg', 'fotos/vaas-1.jpg', 'fotos/vaas-2.jpg'],
+  draaibank: ['fotos/draaibank-0.jpg', 'fotos/draaibank-1.jpg', 'fotos/draaibank-2.jpg'],
+  graver: ['fotos/graver-0.jpg', 'fotos/graver-1.jpg', 'fotos/graver-2.jpg'],
+  heftruck: ['fotos/heftruck-0.jpg', 'fotos/heftruck-1.jpg', 'fotos/heftruck-2.jpg'],
 };
 </script>
 <script>
@@ -536,10 +559,31 @@ const KORT = {
   onderdeboompjes: 'Veilinghuis Onder de Boompjes',
   twents: 'Twents Veilinghuis',
 };
-const kort = [...params.keys()].find((key) => !['bedrijf', 'kleur', 'plaats', 't', 'v'].includes(key) && params.get(key) === '');
+const kort = [...params.keys()].find((key) => !['bedrijf', 'kleur', 'plaats', 'kavels', 't', 'v'].includes(key) && params.get(key) === '');
 if (params.get('bedrijf')) DEMO.bedrijf = params.get('bedrijf').slice(0, 60);
 else if (kort) DEMO.bedrijf = (KORT[kort.toLowerCase()] || kort).slice(0, 60);
 // Van een bedrijf waarvan we het kennen: hun eigen kleur en hun eigen icoon (van hun website).
+// Kavels die passen bij het soort veilinghuis: kunst en antiek, of machines en bedrijfsinventaris.
+// De gemengde lijst hierboven is voor wie de demo zonder bedrijfsnaam opent. Kiezen kan ook met &kavels=kunst of &kavels=machines.
+const KAVELSETS = {
+  kunst: [
+    { nr: 14, soort: 'horloge', plaats: 'Amsterdam', plek: [52.3676, 4.9041], titel: 'Vintage herenhorloge, automaat, jaren zeventig', tekst: 'Stalen kast van 37 mm, origineel uurwerk met dag en datum, onlangs nagekeken. Met leren band.', bod: 1225, biedingen: 23, duur: 55, achtergrond: '#e9e3d4' },
+    { nr: 7, soort: 'schilderij', plaats: 'Utrecht', plek: [52.0907, 5.1214], titel: 'Olieverfschilderij, Hollands havengezicht', tekst: 'Olieverf op doek, 60 bij 80 cm, in vergulde lijst. Hollandse school.', bod: 640, biedingen: 11, duur: 160, achtergrond: '#dfe8ea', vanMij: true },
+    { nr: 21, soort: 'zilver', plaats: 'Arnhem', plek: [51.9851, 5.8987], titel: 'Paar zilveren kandelaars, 18e eeuw', tekst: 'Gegoten zilver met gedreven voet, hoogte 24 cm. Gemerkt, in goede staat.', bod: 1850, biedingen: 19, duur: 860, achtergrond: '#e7e7e5' },
+    { nr: 33, soort: 'vaas', plaats: 'Eindhoven', plek: [51.4416, 5.4697], titel: 'Delfts blauwe dekselpot, 18e eeuw', tekst: 'Faience met bloemen en vogels, met deksel. Hoogte 46 cm. Kleine schilfer aan de rand van het deksel.', bod: 960, biedingen: 14, duur: 4320, achtergrond: '#e6ebee', heel: true },
+    { nr: 40, soort: 'stoel', plaats: 'Zwolle', plek: [52.5168, 6.083], titel: 'Antieke armstoel, leer en notenhout', tekst: 'Armstoel met gedraaide poten en leren bekleding met siernagels. Stevig en compleet.', bod: 310, biedingen: 8, duur: 11100, achtergrond: '#efeeec', heel: true },
+  ],
+  machines: [
+    { nr: 14, soort: 'graver', plaats: 'Amsterdam', plek: [52.3676, 4.9041], titel: 'Minigraver JCB, rubberen rupsen, 4.200 draaiuren', tekst: 'Drie bakken en snelwissel. Startklaar, recent onderhouden.', bod: 14200, biedingen: 27, duur: 55, achtergrond: '#e4e8df' },
+    { nr: 7, soort: 'draaibank', plaats: 'Utrecht', plek: [52.0907, 5.1214], titel: 'Draaibank Hwacheon, centerafstand 1000 mm', tekst: 'Conventionele draaibank met digitale uitlezing en gereedschapshouders. 400 volt.', bod: 3150, biedingen: 12, duur: 160, achtergrond: '#eef0ee', vanMij: true },
+    { nr: 21, soort: 'heftruck', plaats: 'Arnhem', plek: [51.9851, 5.8987], titel: 'Heftruck Toyota, diesel, 2,5 ton', tekst: 'Hefhoogte 4,7 m, sideshift, 6.800 draaiuren. Op afspraak te testen.', bod: 5800, biedingen: 18, duur: 860, achtergrond: '#e9e7e2' },
+    { nr: 33, soort: 'machine', plaats: 'Eindhoven', plek: [51.4416, 5.4697], titel: 'Espressomachine, roestvrij staal', tekst: 'Professionele machine uit een lunchroom, getest en ontkalkt. Krachtstroom nodig.', bod: 780, biedingen: 15, duur: 4320, achtergrond: '#e4e6e9' },
+    { nr: 40, soort: 'bus', plaats: 'Zwolle', plek: [52.5168, 6.083], titel: 'Bestelbus, wit, 84.000 km', tekst: 'Eerste eigenaar, dealeronderhouden, trekhaak. Bezichtigen op afspraak.', bod: 9400, biedingen: 31, duur: 11100, achtergrond: '#dde6dd' },
+  ],
+};
+const SOORT_HUIS = { derksen: 'kunst', vanspengen: 'kunst', kunstveiling: 'kunst', onderdeboompjes: 'kunst', twents: 'kunst', dome: 'machines', industrialauctions: 'machines' };
+const soortSet = params.get('kavels') || (kort && SOORT_HUIS[kort.toLowerCase()]);
+if (KAVELSETS[soortSet]) DEMO.kavels = KAVELSETS[soortSet];
 const HUISSTIJL = {
   derksen: { kleur: '#c22130', logo: 'data:image/png;base64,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' },
 };
@@ -762,10 +806,7 @@ function render() {
     : 'Er sluit nu geen kavel binnen vijf minuten.';
   $('list').innerHTML = !hero
     ? `<div class="empty">${empty}</div>`
-    : (!lots.some((l) => l.plek) || query.trim() || (filter !== 'all' && filter !== 'near') ? ''
-        : !position ? `<button class="locate" data-locate>${PIN}<span>Zie hoe ver elke kavel van je vandaan is<small>Tik voor een voorbeeld</small></span></button>`
-        : `<div class="locate note">${PIN}<span>Afstanden vanaf ${VOORBEELD.naam}, als voorbeeld<small>In de echte app gaat dit met je eigen locatie</small></span></div>`) +
-      `<article class="hero${won(hero) ? ' won' : ''}" data-open="${hero.id}">
+    :       `<article class="hero${won(hero) ? ' won' : ''}" data-open="${hero.id}">
         ${art(hero, `<span class="badge${won(hero) ? ' won' : ''}"><i></i>${won(hero) ? 'Gewonnen' : hero.closed ? 'Afgelopen' : left(hero) < 300 ? 'Sluit bijna' : 'Loopt nu'}</span>${fav(hero)}${clock(hero)}`)}
         <div class="body">
           <div class="title">${esc(hero.titel)}</div>
@@ -773,8 +814,11 @@ function render() {
           <div class="figures"><div><div class="label">Hoogste bod</div><span class="price" data-price="${hero.id}">${euro(hero.bod)}</span></div>${stateLine(hero)}</div>
           ${cta(hero)}
         </div>
-      </article>
-      <div class="grid">` +
+      </article>` +
+      (!lots.some((l) => l.plek) || query.trim() || (filter !== 'all' && filter !== 'near') ? ''
+        : !position ? `<button class="locate mini" data-locate>${PIN}<span>Toon de afstand tot elke kavel <small>· voorbeeld</small></span></button>`
+        : `<div class="locate mini note">${PIN}<span>Afstand vanaf ${VOORBEELD.naam} <small>· voorbeeld</small></span></div>`) +
+      `<div class="grid">` +
       rest
         .map(
           (lot, i) => `<article class="lot${won(lot) ? ' won' : ''}" data-open="${lot.id}" style="animation-delay:${60 + i * 50}ms">
@@ -789,7 +833,7 @@ function render() {
         )
         .join('') +
       '</div>' +
-      (CREDITS ? `<p class="credit">${CREDITS}</p>` : '') +
+      `<p class="credit">${credits()}</p>` +
       (brandLogo() ? `<p class="credit">${esc(logoNote())}</p>` : '');
   const out = lots.filter((l) => l.mine === 'out' && !l.closed).length;
   for (const id of ['bellDot', 'mineDot']) {
