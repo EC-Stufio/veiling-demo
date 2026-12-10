@@ -459,7 +459,19 @@ const DEMO = {
 };
 
 const params = new URLSearchParams(location.search);
+// Een korte link per bedrijf, zonder "bedrijf=" en zonder spaties: .../veiling-demo/?derksen
+const KORT = {
+  derksen: 'Derksen Veilingbedrijf',
+  vanspengen: 'Veilinghuis Van Spengen',
+  kunstveiling: 'Kunstveiling.nl',
+  industrialauctions: 'Industrial Auctions',
+  dome: 'Dome Auctions',
+  onderdeboompjes: 'Veilinghuis Onder de Boompjes',
+  twents: 'Twents Veilinghuis',
+};
+const kort = [...params.keys()].find((key) => !['bedrijf', 'kleur', 'plaats', 't', 'v'].includes(key) && params.get(key) === '');
 if (params.get('bedrijf')) DEMO.bedrijf = params.get('bedrijf').slice(0, 60);
+else if (kort) DEMO.bedrijf = (KORT[kort.toLowerCase()] || kort).slice(0, 60);
 if (params.get('plaats')) {
   DEMO.plaats = params.get('plaats').slice(0, 40);
   DEMO.kavels.forEach((k) => { delete k.plaats; delete k.plek; });
@@ -467,10 +479,10 @@ if (params.get('plaats')) {
 if (/^[0-9a-f]{6}$/i.test(params.get('kleur') || '')) DEMO.kleur = '#' + params.get('kleur');
 const STANDAARD = 'Jouw Veilinghuis';
 const KLEUREN = ['#0d6b58', '#1d4ed8', '#7a1f2b', '#c2410c', '#6d28d9', '#16181d'];
-let eigenNaam = params.get('bedrijf') ? DEMO.bedrijf : '';
+let eigenNaam = params.get('bedrijf') || kort ? DEMO.bedrijf : '';
 
 // Zet naam en kleur overal neer, en in het adres, zodat de link die je deelt hetzelfde laat zien.
-function applyBrand(name, color, from) {
+function applyBrand(name, color, from, keepAddress = false) {
   eigenNaam = String(name).slice(0, 60);
   DEMO.bedrijf = eigenNaam.trim() || STANDAARD;
   if (/^#[0-9a-f]{6}$/i.test(color)) DEMO.kleur = color.toLowerCase();
@@ -490,7 +502,9 @@ function applyBrand(name, color, from) {
   }
   document.querySelectorAll('[data-tune="color"]').forEach((el) => (el.value = DEMO.kleur));
   document.querySelectorAll('[data-color]').forEach((el) => el.classList.toggle('on', el.dataset.color === DEMO.kleur));
+  if (keepAddress) return; // bij het openen blijft het adres zoals het in de mail stond
   const next = new URLSearchParams(location.search);
+  if (kort) next.delete(kort);
   eigenNaam.trim() ? next.set('bedrijf', eigenNaam.trim()) : next.delete('bedrijf');
   DEMO.kleur === KLEUREN[0] ? next.delete('kleur') : next.set('kleur', DEMO.kleur.slice(1));
   try { history.replaceState(null, '', location.pathname + (next.toString() ? '?' + next : '')); } catch {}
@@ -504,7 +518,7 @@ const tuneHtml = (kind) => `<div class="tune ${kind}">
     <div class="swatches">${SWATCHES}</div>
   </div>`;
 document.getElementById('tuneDesk').innerHTML = tuneHtml('');
-applyBrand(eigenNaam, DEMO.kleur);
+applyBrand(eigenNaam, DEMO.kleur, null, true);
 document.addEventListener('input', (event) => {
   if (event.target.matches('[data-tune="name"]')) applyBrand(event.target.value, DEMO.kleur, event.target);
   if (event.target.matches('[data-tune="color"]')) applyBrand(eigenNaam, event.target.value);
@@ -939,7 +953,7 @@ function showWelcome() {
   paused = true;
   $('welcomeSwatches').innerHTML = SWATCHES;
   $('welcome').hidden = false;
-  applyBrand(eigenNaam, DEMO.kleur);
+  applyBrand(eigenNaam, DEMO.kleur, null, true);
   // Op een pc mag de cursor meteen in het vak; op een telefoon zou dat het toetsenbord over het scherm schuiven.
   if (matchMedia('(hover: hover) and (pointer: fine)').matches) setTimeout(() => $('welcomeName').focus(), 600);
 }
@@ -963,7 +977,7 @@ $('welcomeGo').addEventListener('click', () => {
 });
 $('welcomeSkip').addEventListener('click', startDemo);
 $('welcomeName').addEventListener('keydown', (event) => { if (event.key === 'Enter') $('welcomeGo').click(); });
-if (!params.get('bedrijf')) showWelcome();
+if (!params.get('bedrijf') && !kort) showWelcome();
 
 render();
 </script>
