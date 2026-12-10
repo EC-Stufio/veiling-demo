@@ -49,7 +49,9 @@
   /* ---------- het podium om de telefoon heen ---------- */
   .stage { min-height: 100%; display: flex; align-items: center; justify-content: center; gap: 72px; padding: 8px 32px; }
   .pitch { max-width: 400px; color: #f4f2ee; }
-  .pitch .tag { display: inline-block; font-size: 11px; letter-spacing: .16em; font-weight: 700; padding: 6px 10px; border-radius: 99px; background: rgba(255,255,255,.1); }
+  /* Klein en rustig boven de kop: een dun lijntje en tekst, geen knopvorm. */
+  .pitch .kicker { display: inline-flex; align-items: center; gap: 10px; font-size: 11.5px; letter-spacing: .14em; text-transform: uppercase; font-weight: 600; color: rgba(244,242,238,.62); }
+  .pitch .kicker::before { content: ''; width: 22px; height: 1px; background: currentColor; }
   .pitch h1 { font-size: 31px; line-height: 1.08; letter-spacing: -.02em; margin: 10px 0 8px; overflow-wrap: anywhere; }
   .pitch > p { font-size: 15px; line-height: 1.42; color: rgba(244,242,238,.74); margin: 0 0 14px; }
   .pitch > p.sketch { margin: -4px 0 14px; padding: 8px 12px; border-left: 3px solid color-mix(in srgb, var(--merk) 55%, #fff); border-radius: 0 10px 10px 0; font-size: 13px; line-height: 1.45; color: rgba(244,242,238,.78); background: rgba(255,255,255,.05); }
@@ -474,7 +476,7 @@
 <body>
 <div class="stage">
   <section class="pitch">
-    <span class="tag">DEMO</span>
+    <span class="kicker">App-voorbeeld door Stufio</span>
     <h1>De eigen app van <span data-brand></span></h1>
     <p>Wij maken bieden zo makkelijk en zo aantrekkelijk mogelijk, zodat jullie klanten vaker en hoger bieden. Probeer het zelf: tik op een kavel en bied mee.</p>
     <p class="sketch"><b>Dit is nog lang niet de app die we voor jullie maken.</b> Het is een snelle schets om het idee te laten zien. De echte app maken we veel beter en helemaal op maat, met jullie eigen kavels, foto's en wensen.</p>
