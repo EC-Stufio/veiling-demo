@@ -324,7 +324,8 @@
   .push .txt { flex: 1; min-width: 0; font-size: 14px; line-height: 1.3; }
   .push .txt b { display: flex; justify-content: space-between; gap: 8px; font-size: 14px; }
   .push .txt b span { font-weight: 500; font-size: 12px; color: var(--grijs); }
-  .push .go { flex: none; padding: 9px 12px; border-radius: 12px; font-size: 13px; font-weight: 700; color: #fff; background: var(--merk); white-space: nowrap; }
+  .push .go { flex: none; display: inline-flex; align-items: center; min-height: 44px; padding: 0 13px; border-radius: 13px; font-size: 13px; font-weight: 700; color: #fff; background: var(--merk); white-space: nowrap; transition: transform .16s var(--zacht); }
+  .push .go:active { transform: scale(.93); }
 
   .toast { position: absolute; z-index: 35; left: 50%; bottom: 96px; display: flex; align-items: center; gap: 8px; max-width: calc(100% - 36px); padding: 11px 16px; border-radius: 99px; font-size: 14px; font-weight: 600; color: #fff; background: rgba(22,24,29,.94); box-shadow: 0 10px 26px rgba(0,0,0,.25); transform: translate(-50%, 30px) scale(.9); opacity: 0; pointer-events: none; transition: transform .32s var(--veer), opacity .2s var(--zacht); }
   .toast.on { transform: translate(-50%, 0); opacity: 1; }
@@ -1140,10 +1141,11 @@ $('app').addEventListener('click', (event) => {
 $('veil').addEventListener('click', closeLot);
 $('grab').addEventListener('click', closeLot);
 $('bell').addEventListener('click', () => { filter = 'mine'; fresh = true; render(); });
-$('push').addEventListener('click', () => {
+// De melding: de knop biedt meteen; een tik op de tekst of het icoon opent die kavel.
+$('push').addEventListener('click', (event) => {
   if (!pushLot) return;
   const { id, kind } = pushLot;
-  if (kind === 'out') return myBid(id, 1);
+  if (kind === 'out' && event.target.closest('.go')) return myBid(id, 1);
   hidePush();
   openLot(id);
 });
