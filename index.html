@@ -148,14 +148,23 @@
   .layouts button svg { width: 19px; height: 19px; }
   .layouts button.on { color: #fff; background: var(--inkt); }
   .layouts button:active { transform: scale(.9); }
+  .actief { flex: none; display: flex; flex-wrap: wrap; gap: 6px; padding: 0 18px 10px; }
+  .actief:empty { display: none; }
+  .tag { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 9px 0 13px; border-radius: 99px; font-size: 13px; font-weight: 700; color: var(--merk); background: var(--merk-zacht); transition: transform .16s var(--zacht); }
+  .tag:active { transform: scale(.94); }
+  .tag svg { width: 15px; height: 15px; }
+  .tag.alles { padding: 0 12px; color: var(--grijs); background: transparent; box-shadow: inset 0 0 0 1px var(--lijn); }
   /* Het filtervenster */
-  .fgroup { margin-top: 18px; }
-  .fgroup h3 { margin: 0 0 8px; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--grijs); }
+  .fgroup { margin-top: 12px; padding: 14px; border-radius: 18px; background: var(--kaart); box-shadow: 0 1px 0 var(--lijn); }
+  .fgroup h3 { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; font-size: 15px; font-weight: 800; color: var(--inkt); }
+  .fgroup h3 svg { width: 18px; height: 18px; color: var(--merk); }
+  .fgroup h3 small { margin-left: auto; font-size: 12px; font-weight: 600; color: var(--grijs); }
   .opts { display: flex; flex-wrap: wrap; gap: 8px; }
-  .opt { min-height: 42px; padding: 0 14px; border-radius: 99px; font-size: 14px; font-weight: 600; color: var(--inkt); background: var(--kaart); box-shadow: inset 0 0 0 1px var(--lijn); transition: transform .16s var(--zacht), background .2s, color .2s; }
+  .opt { display: inline-flex; align-items: center; gap: 6px; min-height: 42px; padding: 0 14px; border-radius: 99px; font-size: 14px; font-weight: 600; color: var(--inkt); background: var(--papier); box-shadow: inset 0 0 0 1px var(--lijn); transition: transform .16s var(--zacht), background .2s, color .2s; }
   .opt.on { color: #fff; background: var(--inkt); box-shadow: none; }
+  .opt svg { width: 15px; height: 15px; }
   .opt:active { transform: scale(.95); }
-  .fbar { display: flex; align-items: center; gap: 10px; margin-top: 22px; }
+  .fbar { position: sticky; bottom: 0; display: flex; align-items: center; gap: 10px; margin-top: 8px; padding: 14px 0 4px; background: linear-gradient(transparent, var(--papier) 28%); }
   .fbar .cta { flex: 1; margin-top: 0; }
   .wis { flex: none; min-height: 54px; padding: 0 14px; font-size: 15px; font-weight: 700; color: var(--grijs); }
   .empty button { margin-top: 12px; min-height: 44px; padding: 0 16px; border-radius: 99px; font-weight: 700; color: #fff; background: var(--inkt); }
@@ -486,6 +495,7 @@
           <button data-layout="lijst" aria-label="Lijst"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="5" height="5" rx="1.200"/><rect x="4" y="15" width="5" height="5" rx="1.200"/><path d="M12 6h8M12 9h5M12 17h8M12 20h5"/></svg></button>
         </div>
       </div>
+      <div class="actief" id="actief" aria-label="Gekozen filters"></div>
 
       <main class="scroll" id="list"></main>
 
@@ -887,6 +897,8 @@ function render() {
       tail;
   $('tcount').textContent = `${shown.length} ${shown.length === 1 ? 'kavel' : 'kavels'}`;
   $('fcount').textContent = activeFilters() || '';
+  const tags = activeTags();
+  $('actief').innerHTML = tags.map(([kind, value, label]) => `<button class="tag" data-remove="${kind}:${value}" aria-label="${esc(label)} weghalen">${esc(label)}${ICOON.kruis}</button>`).join('') + (tags.length > 1 ? '<button class="tag alles" data-clear>Wis alles</button>' : '');
   $('filterBtn').classList.toggle('on', activeFilters() > 0);
   document.querySelectorAll('[data-layout]').forEach((b) => b.classList.toggle('on', b.dataset.layout === formatie));
   const out = lots.filter((l) => l.mine === 'out' && !l.closed).length;
@@ -1094,6 +1106,15 @@ $('app').addEventListener('click', (event) => {
   if (sortBy) { sorteer = sortBy.dataset.sort; return refilter(); }
   if (event.target.closest('[data-clear]')) { filter = 'all'; soorten.clear(); prijsklasse = ''; sorteer = 'sluit'; return refilter(); }
   if (layoutBtn) { formatie = layoutBtn.dataset.layout; fresh = true; return render(); }
+  const removeTag = event.target.closest('[data-remove]');
+  if (removeTag) {
+    const [kind, value] = removeTag.dataset.remove.split(':');
+    if (kind === 'show') filter = 'all';
+    if (kind === 'cat') soorten.delete(value);
+    if (kind === 'prijs') prijsklasse = '';
+    if (kind === 'sort') sorteer = 'sluit';
+    return refilter();
+  }
   const stepTo = event.target.closest('[data-step]');
   if (stepTo) return $('track').scrollBy({ left: Number(stepTo.dataset.step) * $('track').clientWidth, behavior: 'smooth' });
   const payNow = event.target.closest('[data-pay]');
@@ -1130,15 +1151,34 @@ $('push').addEventListener('click', () => {
 });
 $('search').addEventListener('input', (event) => { query = event.target.value; fresh = true; render(); });
 // Het venster waarin een bezoeker naam en kleur aanpast: via de knop 'Pas aan' of via Account.
+const ICOON = {
+  check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.500 4.500L19 7.500"/></svg>',
+  kruis: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>',
+  oog: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.500-7 10-7 10 7 10 7-3.500 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',
+  tag: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="M20.600 13.400 13.400 20.600a2 2 0 0 1-2.800 0L3 13V3h10l7.600 7.600a2 2 0 0 1 0 2.800z"/><circle cx="7.500" cy="7.500" r="1.500"/></svg>',
+  euro: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6.500A7 7 0 1 0 18 17.500M4 10h10M4 14h10"/></svg>',
+  sort: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16M3 16l4 4 4-4M17 20V4M13 8l4-4 4 4"/></svg>',
+};
+// De gekozen filters, als labels die je los kunt wegtikken.
+function activeTags() {
+  const tags = [];
+  if (filter !== 'all') tags.push(['show', 'all', TONEN.find(([v]) => v === filter)[1]]);
+  soorten.forEach((s) => tags.push(['cat', s, CATEGORIE[s] || s]));
+  if (prijsklasse) tags.push(['prijs', prijsklasse, PRIJS[prijsklasse][0]]);
+  if (sorteer !== 'sluit') tags.push(['sort', 'sluit', `Sorteren: ${SORTEER[sorteer][0].toLowerCase()}`]);
+  return tags;
+}
 function renderFilters() {
-  const opt = (attr, value, label, on) => `<button class="opt${on ? ' on' : ''}" data-${attr}="${value}">${label}</button>`;
+  const opt = (attr, value, label, on) => `<button class="opt${on ? ' on' : ''}" data-${attr}="${value}" aria-pressed="${on}">${on ? ICOON.check : ''}${label}</button>`;
+  const group = (icon, title, hint, body) => `<section class="fgroup"><h3>${ICOON[icon]}${title}<small>${hint}</small></h3><div class="opts">${body}</div></section>`;
   const n = visible().length;
   $('detail').innerHTML = `<div class="title">Filters</div>
-    <div class="fgroup"><h3>Tonen</h3><div class="opts">${TONEN.map(([v, l]) => opt('show', v, l, filter === v)).join('')}</div></div>
-    <div class="fgroup"><h3>Soort</h3><div class="opts">${[...new Set(lots.map((l) => l.soort))].map((s) => opt('cat', s, CATEGORIE[s] || s, soorten.has(s))).join('')}</div></div>
-    <div class="fgroup"><h3>Hoogste bod</h3><div class="opts">${Object.entries(PRIJS).map(([k, [l]]) => opt('prijs', k, l, prijsklasse === k)).join('')}</div></div>
-    <div class="fgroup"><h3>Sorteren</h3><div class="opts">${Object.entries(SORTEER).map(([k, [l]]) => opt('sort', k, l, sorteer === k)).join('')}</div></div>
-    <div class="fbar"><button class="wis" data-clear>Wis alles</button><button class="cta" id="filterDone">Toon ${n} ${n === 1 ? 'kavel' : 'kavels'}</button></div>`;
+    <p class="text">Kies wat je wilt zien. De lijst achter dit venster past zich meteen aan.</p>
+    ${group('oog', 'Welke kavels', 'kies er één', TONEN.map(([v, l]) => opt('show', v, l, filter === v)).join(''))}
+    ${group('tag', 'Soort', 'kies er zoveel je wilt', [...new Set(lots.map((l) => l.soort))].map((s) => opt('cat', s, CATEGORIE[s] || s, soorten.has(s))).join(''))}
+    ${group('euro', 'Hoogste bod', 'kies er één', Object.entries(PRIJS).map(([k, [l]]) => opt('prijs', k, l, prijsklasse === k)).join(''))}
+    ${group('sort', 'Volgorde', 'kies er één', Object.entries(SORTEER).map(([k, [l]]) => opt('sort', k, l, sorteer === k)).join(''))}
+    <div class="fbar"><button class="wis" data-clear>Wis alles</button><button class="cta" id="filterDone">${n ? `Toon ${n} ${n === 1 ? 'kavel' : 'kavels'}` : 'Geen kavels, pas aan'}</button></div>`;
 }
 function openFilters() {
   openId = null;
