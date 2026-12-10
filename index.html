@@ -992,7 +992,6 @@ function renderDetail() {
   const focused = document.activeElement && document.activeElement.closest('#detail') ? document.activeElement.name : null;
   $('detail').innerHTML = `
     <a class="pickup" href="${mapLink(lot)}" target="_blank" rel="noopener">${PIN}<span>Ophalen in ${esc(place(lot))}<small>${far(lot) || 'Bekijk een voorbeeldroute op de kaart'}</small></span><em>Route<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></em></a>
-    ${!position && lot.plek ? `<button class="locate" data-locate>${PIN}<span>Hoe ver is dat?<small>Tik voor een voorbeeld. In de echte app met je eigen locatie</small></span></button>` : ''}
     <div class="title">${esc(lot.titel)}</div>
     <div class="meta">Kavel ${lot.nr} · ${estimate(lot)}</div>
     <div class="meta">${lot.biedingen} biedingen · laatste bod <span data-ago="${lot.history[0].at}">${ago(lot.history[0].at)}</span></div>
