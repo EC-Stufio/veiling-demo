@@ -911,7 +911,7 @@ function openTune(title, text) {
   openId = null;
   $('gallery').innerHTML = '';
   $('detail').innerHTML = `<div class="title">${title}</div><p class="text">${text}</p>${tuneHtml('light')}<button class="cta" id="tuneDone">Klaar</button>`;
-  applyBrand(eigenNaam, DEMO.kleur);
+  applyBrand(eigenNaam, DEMO.kleur, null, true);
   $('sheet').classList.add('plain');
   $('sheet').setAttribute('aria-hidden', 'false');
   $('app').classList.add('open');
