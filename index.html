@@ -180,7 +180,32 @@
   .empty { padding: 46px 20px; text-align: center; color: var(--grijs); font-size: 15px; line-height: 1.5; }
 
   .hero, .lot { background: var(--kaart); border-radius: 22px; box-shadow: 0 1px 0 var(--lijn), 0 10px 26px rgba(30,25,10,.06); cursor: pointer; transition: transform .18s var(--zacht); }
-  .fresh .hero, .fresh .lot { animation: rise .42s var(--zacht) both; }
+  .fresh .hero, .fresh .lot, .fresh .auction, .fresh .vhead { animation: rise .42s var(--zacht) both; }
+  /* Het startscherm: veilingen, elk met drie foto's van zijn kavels */
+  .auction { margin-bottom: 14px; overflow: hidden; border-radius: 22px; background: var(--kaart); box-shadow: 0 1px 0 var(--lijn), 0 10px 26px rgba(30,25,10,.06); cursor: pointer; transition: transform .18s var(--zacht); }
+  .auction:active { transform: scale(.985); }
+  .art.amosaic { display: grid; grid-template-columns: 2fr 1fr; grid-template-rows: 1fr 1fr; place-items: stretch; gap: 2px; aspect-ratio: 16 / 10; background: var(--kaart); }
+  .amosaic > div { position: relative; overflow: hidden; }
+  .amosaic > div:first-child { grid-row: span 2; }
+  .auction.soon .amosaic img { filter: saturate(.55); }
+  .abody { padding: 13px 16px 15px; }
+  .abody h3 { margin: 0; font-size: 18px; line-height: 1.2; letter-spacing: -.01em; }
+  .abody .meta { margin-top: 3px; }
+  .aline { display: flex; align-items: center; gap: 7px; margin-top: 8px; font-size: 13px; font-weight: 600; color: var(--inkt); }
+  .aline svg { flex: none; width: 15px; height: 15px; color: var(--merk); }
+  .afoot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; padding-top: 11px; border-top: 1px solid var(--lijn); font-size: 14px; font-weight: 700; color: var(--merk); }
+  .afoot svg { width: 18px; height: 18px; }
+  .afoot small { font-size: 12.5px; font-weight: 700; color: var(--goed); }
+  .remind { min-height: 40px; padding: 0 14px; border-radius: 12px; font-size: 14px; font-weight: 700; color: #fff; background: var(--merk); }
+  .remind.on { color: var(--goed); background: #e7f4ec; }
+  .toolbar.ov .layouts { visibility: hidden; }
+  /* Bovenaan een veiling: terug, naam en wanneer de kavels sluiten */
+  .vhead { margin: 0 2px 14px; }
+  .back { display: inline-flex; align-items: center; gap: 4px; min-height: 36px; margin-left: -6px; padding: 0 8px 0 2px; font-size: 14px; font-weight: 700; color: var(--merk); }
+  .back svg { width: 20px; height: 20px; }
+  .vhead h2 { margin: 2px 0 0; font-size: 21px; line-height: 1.15; letter-spacing: -.015em; }
+  .vhead p { margin: 4px 0 0; font-size: 13px; color: var(--grijs); }
+  .vhead .aline { margin-top: 9px; padding: 9px 11px; border-radius: 12px; background: var(--merk-zacht); }
   .hero:active, .lot:active { transform: scale(.985); }
   .hero { overflow: hidden; margin-bottom: 14px; }
   .hero .art { aspect-ratio: 3 / 2; }
@@ -478,7 +503,7 @@
   <section class="pitch">
     <span class="kicker">App-voorbeeld door Stufio</span>
     <h1>De eigen app van <span data-brand></span></h1>
-    <p>Wij maken bieden zo makkelijk en zo aantrekkelijk mogelijk, zodat jullie klanten vaker en hoger bieden. Probeer het zelf: tik op een kavel en bied mee.</p>
+    <p>Wij maken bieden zo makkelijk en zo aantrekkelijk mogelijk, zodat jullie klanten vaker en hoger bieden. Probeer het zelf: open een veiling en bied mee.</p>
     <p class="sketch"><b>Dit is nog lang niet de app die we voor jullie maken.</b> Het is een snelle schets om het idee te laten zien. De echte app maken we veel beter en helemaal op maat, met jullie eigen kavels, foto's en wensen.</p>
     <ul>
       <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>Een melding zodra een bieder is overboden</li>
@@ -593,10 +618,23 @@
 //   draaibank: https://commons.wikimedia.org/wiki/File:HwacheonCentreLathe_460x1000.jpg · Glenn McKechnie · CC BY-SA 3.0
 //   graver: https://commons.wikimedia.org/wiki/File:JCB_compact_excavator.JPG · High Contrast · CC BY 3.0 DE
 //   heftruck: https://commons.wikimedia.org/wiki/File:Dep%C3%B3sito_.png · San Luis Logística · CC BY-SA 4.0
+//   klok: File:Mantel_clock_MET_DP333812.jpg · CC0 · theepot: File:Teapot_MET_DP105047.jpg · CC0 · ring: File:Gold_ring_with_carnelian_ring_stone_MET_DP135918.jpg · CC0
+//   zakhorloge: File:Pocket_watch_MET_17320.jpg · CC0 · bord: File:Bord,_beschilderd_met_bloemen,_BK-1960-135-C.jpg · Rijksmuseum · CC0
+//   stilleven: File:Hans_Bollongier_-_Stilleven_met_bloemen.jpg · publiek domein · landschap: File:Paul_Baum_-_Holländische_Flusslandschaft_mit_Windmühle_(1882).jpg · publiek domein
+//   beeld: File:Bronze_statuette_of_a_horse_MET_DP120125.jpg · CC0 · kast: File:Chest_of_Drawers_MET_85J_ACF3111R7.jpg · CC0 · broche: File:Brooch_MET_DP232819.jpg · CC0
+//   tractor: File:Field_Marshall_tractor_(orange),_Rosudgeon_Vintage_Rally,_Cornwall_-_September_2024.jpg · Mutney · CC0
+//   shovel: File:Kramer-Wheel_Loader_(Front_loader)-Model_345-88kW-01ASD.jpg · Asurnipal · CC BY-SA 4.0 · compressor: File:Elang_Compressors_Display.jpg · Elanggroup · CC BY-SA 4.0
+//   lasapparaat: File:SMAW_welding_machine-2.jpg · Claudio Nardi · CC BY-SA 3.0 · kolomboor: File:Drill_press_stands_at_a_workshop_bench_with_tools_on_the_wall_behind_it.jpg · Shixart1985 · CC BY 2.0
+//   radiaalboor: File:Stanley_Ferry_Workshops_-_open_day_(7)_-_geograph.org.uk_-_2300856.jpg · Mike Kirby · CC BY-SA 2.0 · aggregaat: File:Sudhir_diesel_generator.jpg · Microrao · CC BY-SA 4.0
 const MAKER = {
   horloge: 'Kanderstegen (CC BY 3.0)', schilderij: 'Abraham Storck (publiek domein)', stoel: 'The Metropolitan Museum of Art (CC0)',
   machine: 'Jonn Leffmann (CC BY 4.0)', bus: 'Just a Man (CC BY 4.0)', zilver: 'The Metropolitan Museum of Art (CC0)', vaas: 'maker onbekend (CC0)',
   draaibank: 'Glenn McKechnie (CC BY-SA 3.0)', graver: 'High Contrast (CC BY 3.0 DE)', heftruck: 'San Luis Logística (CC BY-SA 4.0)',
+  klok: 'The Metropolitan Museum of Art (CC0)', theepot: 'The Metropolitan Museum of Art (CC0)', ring: 'The Metropolitan Museum of Art (CC0)',
+  zakhorloge: 'The Metropolitan Museum of Art (CC0)', bord: 'Rijksmuseum (CC0)', stilleven: 'Hans Bollongier (publiek domein)', landschap: 'Paul Baum (publiek domein)',
+  beeld: 'The Metropolitan Museum of Art (CC0)', kast: 'The Metropolitan Museum of Art (CC0)', broche: 'The Metropolitan Museum of Art (CC0)',
+  tractor: 'Mutney (CC0)', shovel: 'Asurnipal (CC BY-SA 4.0)', compressor: 'Elanggroup (CC BY-SA 4.0)', lasapparaat: 'Claudio Nardi (CC BY-SA 3.0)',
+  kolomboor: 'Shixart1985 (CC BY 2.0)', radiaalboor: 'Mike Kirby (CC BY-SA 2.0)', aggregaat: 'Microrao (CC BY-SA 4.0)',
 };
 // Alleen de makers van de foto's die in deze versie van de demo te zien zijn.
 const credits = () => `Foto's via Wikimedia Commons: ${[...new Set(DEMO.kavels.map((k) => MAKER[k.soort]).filter(Boolean))].join(', ')}.`;
@@ -612,6 +650,8 @@ const FOTO = {
   graver: ['fotos/graver-0.jpg', 'fotos/graver-1.jpg', 'fotos/graver-2.jpg'],
   heftruck: ['fotos/heftruck-0.jpg', 'fotos/heftruck-1.jpg', 'fotos/heftruck-2.jpg'],
 };
+// Extra kavels met één foto, zodat een veiling vol genoeg is.
+for (const soort of ['klok', 'theepot', 'ring', 'zakhorloge', 'bord', 'stilleven', 'landschap', 'beeld', 'kast', 'broche', 'tractor', 'shovel', 'compressor', 'lasapparaat', 'kolomboor', 'radiaalboor', 'aggregaat']) FOTO[soort] = [`fotos/${soort}-0.jpg`];
 </script>
 <script>
 // ---------- per bedrijf aan te passen ----------
@@ -663,9 +703,53 @@ const KAVELSETS = {
     { nr: 40, soort: 'bus', plaats: 'Zwolle', plek: [52.5168, 6.083], titel: 'Bestelbus, wit, 84.000 km', tekst: 'Eerste eigenaar, dealeronderhouden, trekhaak. Bezichtigen op afspraak.', bod: 9400, biedingen: 31, duur: 11100, achtergrond: '#dde6dd' },
   ],
 };
+// Extra kavels per soort, met één foto.
+const EXTRA = {
+  klok: { titel: 'Pendule van verguld zilver, Augsburg', tekst: 'Rijk versierde tafelklok met slagwerk. Loopt, sleutel aanwezig.', bod: 2400, biedingen: 16, achtergrond: '#d9d9d9', heel: true },
+  stilleven: { titel: 'Bloemstilleven in de trant van Bollongier', tekst: 'Olieverf op paneel, 68 bij 54 cm, in zwarte lijst.', bod: 1350, biedingen: 12, achtergrond: '#2a2119' },
+  kast: { titel: 'Notenhouten ladekast, circa 1700', tekst: 'Vier laden met originele grepen, op bolpoten. Mooi verweerd.', bod: 890, biedingen: 9, achtergrond: '#f2f2f2', heel: true },
+  landschap: { titel: 'Rivierlandschap met molen, 19e eeuw', tekst: 'Olieverf op doek, 50 bij 70 cm. Gesigneerd linksonder.', bod: 720, biedingen: 7, achtergrond: '#cfd3c4' },
+  bord: { titel: 'Delfts blauw bord met bloemen', tekst: 'Diameter 31 cm, gemerkt aan de onderkant. Zonder schade.', bod: 180, biedingen: 6, achtergrond: '#e9e9e9', heel: true },
+  beeld: { titel: 'Bronzen paard op sokkel', tekst: 'Gegoten brons met donker patina, hoogte 34 cm.', bod: 640, biedingen: 10, achtergrond: '#dcdcdc', heel: true },
+  ring: { titel: 'Gouden ring met carneool', tekst: 'Geelgoud, ringmaat 17,5. Steen zonder krassen.', bod: 420, biedingen: 13, achtergrond: '#ececec', heel: true },
+  broche: { titel: 'Hartvormige broche met granaten', tekst: 'Zilver en goud, 19e eeuw, met originele sluiting.', bod: 290, biedingen: 8, achtergrond: '#fafafa', heel: true },
+  zakhorloge: { titel: 'Zilveren zakhorloge met secondewijzer', tekst: 'Emaille wijzerplaat, opwindbaar met sleutel. Loopt.', bod: 360, biedingen: 11, achtergrond: '#7d7d7d', heel: true },
+  theepot: { titel: 'Zilveren theepot, 18e eeuw', tekst: 'Met houten oor en gegraveerd monogram, 680 gram.', bod: 980, biedingen: 14, achtergrond: '#f3f3f3', heel: true },
+  shovel: { titel: 'Shovel Kramer 345, 88 kW', tekst: 'Wiellader met bak en pallethouder, 5.900 draaiuren.', bod: 18500, biedingen: 22, achtergrond: '#e6e7e4' },
+  tractor: { titel: 'Klassieke tractor Field Marshall', tekst: 'Eencilinder diesel, gerestaureerd en rijklaar.', bod: 6200, biedingen: 19, achtergrond: '#dfe6d6' },
+  lasapparaat: { titel: 'Elektrodelasapparaat, 400 volt', tekst: 'Met massakabel en tang, op wielen. Werkt goed.', bod: 240, biedingen: 9, achtergrond: '#e8e4dc' },
+  kolomboor: { titel: 'Kolomboormachine op werkbank', tekst: 'Boorkop tot 16 mm, traploos regelbaar, met klem.', bod: 310, biedingen: 8, achtergrond: '#e3e1dc' },
+  radiaalboor: { titel: 'Radiaalboormachine, arm 1.200 mm', tekst: 'Zware uitvoering met koelvloeistof. Demontage door koper.', bod: 2900, biedingen: 11, achtergrond: '#e2e4e2' },
+  aggregaat: { titel: 'Dieselaggregaat 60 kVA, geluidsarm', tekst: 'In kap, 1.100 draaiuren, met automatische start.', bod: 7400, biedingen: 15, achtergrond: '#e4e7e6' },
+  compressor: { titel: 'Schroefcompressor 15 kW', tekst: 'Met droger en ketel van 500 liter, 8 bar.', bod: 3600, biedingen: 10, achtergrond: '#e8ecef' },
+};
+// Een veilinghuis werkt met veilingen: elke veiling heeft zijn eigen kavels, plaats en kijkdag,
+// en de kavels sluiten één voor één. De eerste veiling sluit nu, de tweede later, de derde opent binnenkort.
+const PLEK = { Arnhem: [51.9851, 5.8987], Amsterdam: [52.3676, 4.9041], Eindhoven: [51.4416, 5.4697], Zwolle: [52.5168, 6.083], Utrecht: [52.0907, 5.1214] };
+const VEILINGSETS = {
+  kunst: [
+    { naam: 'Kunst en antiek, decemberveiling', plaats: 'Arnhem', kijkdag: 'Kijkdag zaterdag 10:00–16:00', eerste: 55, stap: 110, kavels: ['horloge', 'schilderij', 'zilver', 'vaas', 'klok', 'stilleven', 'stoel', 'kast', 'landschap', 'bord'] },
+    { naam: 'Juwelen, horloges en zilver', plaats: 'Amsterdam', kijkdag: 'Kijkdag op afspraak', eerste: 3 * 3600 + 600, stap: 120, kavels: ['ring', 'broche', 'zakhorloge', 'theepot', 'beeld'] },
+    { naam: 'Klassieke schilderijen', plaats: 'Arnhem', binnenkort: 'Opent zaterdag 19 december', aantal: 64, omslag: ['landschap', 'stilleven', 'schilderij'] },
+  ],
+  machines: [
+    { naam: 'Bouw, grondverzet en werkplaats', plaats: 'Eindhoven', kijkdag: 'Kijkdag donderdag 9:00–15:00', eerste: 55, stap: 110, kavels: ['graver', 'draaibank', 'heftruck', 'shovel', 'radiaalboor', 'lasapparaat', 'kolomboor'] },
+    { naam: 'Bedrijfsinventaris en energie', plaats: 'Zwolle', kijkdag: 'Kijkdag op afspraak', eerste: 3 * 3600 + 600, stap: 120, kavels: ['aggregaat', 'compressor', 'tractor', 'bus', 'machine'] },
+    { naam: 'Faillissement metaalbedrijf', plaats: 'Utrecht', binnenkort: 'Opent maandag 21 december', aantal: 180, omslag: ['radiaalboor', 'draaibank', 'lasapparaat'] },
+  ],
+};
+VEILINGSETS.gemengd = [VEILINGSETS.kunst[0], VEILINGSETS.machines[1], VEILINGSETS.kunst[2]];
 const SOORT_HUIS = { derksen: 'kunst', vanspengen: 'kunst', kunstveiling: 'kunst', onderdeboompjes: 'kunst', twents: 'kunst', dome: 'machines', industrialauctions: 'machines' };
 const soortSet = params.get('kavels') || (kort && SOORT_HUIS[kort.toLowerCase()]);
 if (KAVELSETS[soortSet]) DEMO.kavels = KAVELSETS[soortSet];
+// Bouw de veilingen op uit de kavels hierboven en de extra kavels.
+const bekend = Object.fromEntries([...KAVELSETS.kunst, ...KAVELSETS.machines, ...DEMO.kavels].map((k) => [k.soort, k]));
+const VEILINGEN = VEILINGSETS[VEILINGSETS[soortSet] ? soortSet : 'gemengd'];
+DEMO.kavels = VEILINGEN.flatMap((v, vi) => (v.kavels || []).map((soort, i) => {
+  const k = { ...(bekend[soort] || EXTRA[soort]), soort };
+  delete k.vanMij;
+  return { ...k, veiling: vi, nr: (vi + 1) * 100 + i + 1, plaats: v.plaats, plek: PLEK[v.plaats], duur: v.eerste + i * v.stap, vanMij: vi === 0 && i === 1 };
+}));
 const HUISSTIJL = {
   derksen: { kleur: '#c22130', logo: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAIAAADdvvtQAAAAAXNSR0IArs4c6QAAAERlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAA6ABAAMAAAABAAEAAKACAAQAAAABAAAAwKADAAQAAAABAAAAwAAAAABNOznKAAAXY0lEQVR4Ae1d93tcx3XdV/a9bVhgARAEwF7EIlIUJYukSiTLpmz5c+zkz8yXX5R8UZxYliOalElKYgUJFpAEQaG37f3VnHkL0AABbMHOvm33iQJ238zcmTlzcOdOuyNcO3LeQw8hsFsExN0mpHSEAEOACEQ8qAsBIlBd8FFiIhBxoC4EiEB1wUeJiUDEgboQIALVBR8lJgIRB+pCgAhUF3yUmAhEHKgLASJQXfBRYiIQcaAuBIhAdcFHiYlAxIG6ECAC1QUfJSYCEQfqQoAIVBd8lJgIRByoCwEiUF3wUWIiEHGgLgSIQHXBR4mJQMSBuhAgAtUFHyUmAhEH6kJAriv1rhPbto20zo9dy3A/oeBh/21+nO9vvtwcpaO/NYNAjDsejyB4xLbSfw7lGYHA+/X/PLb1D3qgRqiV8+MfLzv9UxMIBO0j+n3+/cPePXsEcKjEp1YGWgBnbI+uWboOxliGbmvss6XpVkGzi7rHMPGa/TMtFtOymapyqLRFY7VyPXdTtiYQyGNZymBkz7/+bvC3lwVFbYuODOSw8lkjn/OYhpnPmdmslcsa6ayZyhmprJnJGemUkUwYiaQez5i5gq0btq6DT4LlaCuHTUzpdtzTDAJ5bMEre/f0+w4dEFVf20BqMTXDdBF+musqB7rHMC2tYKTTZjKux5P6aqK4vFyYnS1Mz2mLMSOTtfJ5xicoWiimjuvgmkIghzNoCQZq++h4URJEaSe6O/2XATLZhm4WCkYqZcQShbn53OSL7MRk4dWstrRqZvMeAxS01lRRRyik5hFop6Zoz/cw5gRR8XhRer/cE1YG93gOW6Ezp43sJX0lmp2czDx8lHk0kX85Y8SS6N1gJ5X+eraO69oLACJQQ9qL2TySJAWC+KcMDvkOHQyfP1eYmcs8fpK6O5Z99ExbitkFbS3vdjaNiEANIdBGoSCTHAxJwaAyPBI4eaL34oXMo8eJm7fSdx9qy1GPbrJxaNt2Z0SgjW3dwM/oqiSvIg4MKv39gcOHQ2dOJX64lbj+Y+bBhJlIY2TKONSGNCICNZA0W0WzzkoQ5XA4dOYddXgkdPokOBS/dhO20VqP1m4cIgJtbWU33oiSpAzt9UYi/sOHA28djX33fer2mL4SZ7NibcUhIpAbdNk2DzYl5FV8Bw6ARr6DB9TRvbEr14s/L2DSqI26MyLQto3r3ksYPnKoJ3z+PGjkHeyP/vlK9ulLO6+1y/wYEcg9rpTJSfQqgaPHpFAQNFr5+pv0vcdWJtcWeogIVKZZXQ3CVKQ6NDzwxWUM+AWvN/XTfSuTZyVobZOICOQqSypkJgjeSH/ks09FWYaFlPzpnpUpEIEqgEbBrxEordnDJOr75GNMZHtEIXnznoUVNCihVtVDpIFeN1+rfACNJHDow0uYXcSGkNSP961cAT1Za5rVRKBW4c3GcqD/Ynroow/ZnrV8MX1v3NaM1lzxIAJtbLjW+iz1hPs+vGgkEkYmk8PY3mS7kUrdXOsUlAjUOm2xTUm8/QORX36qJ5JL6UxhenGbGM1+1Vbb2psNlsv5s6lqjO1HRwd+86vI55/IvT2Cs4nI5WKUz44IVB6f5oeKkuw/cnTwd1/0XnxXUJVN50CaXzpPh3Rhpd2xDFy2z6/sg7/riuOZ0pjZicl+NPsRFTV05u3B339RmF/IPXnpMdmpjxYZ2HcIgdDEOBdRmJs1k8kyal6QRNGvYglzx1kV9BmKKvl96DzYLlXVJymqIIiswXACyUnGzNgd0zeEa8jc2xMOf/CL/skp7EEzVhINyWZXQjuFQLZdXJxf+dP/ZMafOn+g2ysOcEIK+AQVnNg+AubuRNUv+f1s/zw++wOS6hcDihT0ST0B7ONhS56RASkQEBSvIHshb1ew155IENS9w/2ff5p79iJx7RbG9i0yM9QpBIIGSqWyj58nb9xd0/DbthGbpJOgXXbuxKBuRCcO6yNAI0GSBVWWAooYwG75kBzuVQYG1NE96v5RdXSfunfI2x+RfP7K3eK25anlJRbIAseP9//6s9yLnwtTc855uh3+DGoRW2fcziEQO3bFpm49INCOCgaHunAiAk8ZU4l1gZuCbTSTCJXFOjUwT/TKUm8IWy/UkWH/0YPBU28FT53wHzggBXt2zLfOVnKSoxRQgeELH/Tef6ivxMx01gXWVix4JxFovbI7dU8IZ3+xzl+t82M9wRu/3wwrJWJLCeCW5bEMzcpHtYXV7OMX8k8BZWQoePIYDl2E3j8XOHJEDoWZ6ipThjdyq+UrVKJvZCTyy3/KPnmeGX9mGxbjdFOfjiIQ9MZa4+/cfm+yo1b0kZ4JdzKwbSORwb/85HTq9oOe9870fXKp98IH2GSIE7f1ZrRDwUSfDyOy8IXzhZkFPZps+hbYjiLQDpg37DX0DCwqeOrQzeLcsh5N5J69zL+YgpkSeucsjhey4RvvBzJxarH3w4upu+NGMoOzsA3SdlUWnAhUJVA7R2ODevgYwThQy7+Y1lfj+Vczg//yZeSjj9DSjehioISCJ0+E3ztbmJrRY8mdS+ZGCBGIE8ro0xzj24ilEtfv6Kmklc31f/65OjzMn0OCoAwM9l76Rer2fSOJM2XNPMjBX8dyapA2FFMyvAQBqig79mzx376K/uXb4tLi2iw5vwrBuhJ9avDUqdC501Io4Izn+UmvURIRqEbAykcHh5x/lmZkn7xc+urr2NVrWnSVOTTj+jiW0GD4g/fVkSGm+MrMvnPNd6swItBWTHi8QYdmmLmnU8tf/Xfyp1twSMWZQVBCigpLKHDyCBZnWC/WpIcI1BDg2UQQ+jLNyDx6Hv32Su75c9vEFCfPBwNAzAkFz56W+8Js5rNJSogIxLNRN8kCgQTByhaSP96N/e17DcbQpmAOX7BUh9P16r69WCTm3UlWWzwiULVI7TKeIOhLsfi1H9JjD62Cc85rl4K2SYbTP4FjxwLHDmOFuFn7hIhA2zQMr1esG4Msy849n4rfuFmYneHc0cDzUF9/6OxJLMxxV29VgkAEqhKo3UZzBmVmOpe6NZa+N2bksALK85EUJXjqtDI67GlSL0YE4tmcZWQVZxaSd8YK8/OcVQU2TQ/v9R0YljAWa4YdTQQq0+j8ggQBzqOxhJ6deGYVcUqQ38N6sb7AsaNyX69tOd7y+MmuRhIRqBqU6o1TsoTgZDP7+CnOeXEcMUEy9k/6Dh70DvRjw1K9Ba09PRGodsx2kQLWtCiaySyUUP7Vz0xV8HuwbVLZO6iODGKXLTbM8RNclSQiUFUwcYgEa9q08lPTmacTloYdzfwerK0O7VH3jbCzADCDOBtZFcpJBKoAENdgQVuN556/1BOOL0Reoh2nML7RUfincuxoVxlEBOLVjFXIwQJZXivOzBZmZjgufzIzSPUpe/fIkR73b9AiAlXR8LyiYHHDMIoLK4WZeXzgJZXJYb1YvzLYz3ZIrm/r5Sl/Z1lEoJ2xaUQItlHH08W5RbOQ4ykevVj/oByJsM1r7s4GEYF4tmNlWZgQKuQKC/N6LMpxxIRBHnzj4cAa7tF640xS5SLVF4MIVB9+tabG+nxB05ZX9XiK73AJexS9kbAYUmstUZ3xiUB1AlhbckwHwekYjuOYyZSH32wQxl2CjDv8It7entoKVHdsIlDdENYkAEMm24NDpVosxnGLGaTCfPb2RaQeIlBN7dGGkWGvYDlMj0fXDllzqgIIBCNaLhHIRTuaNBCnBqxeDDODinosjqufORq86BxxOF8MhKovCJeYRCAuMNYgBN0NljKMRMq5RLyGhBWjSqoqB30emR2Wde0hArkG9euMcHBMx6lkS4enMZ4Pc0PTExBVXNzKV3C5QhKByqHTkDBRAHXMTNFj8FyTZ+erFUXuDWFnGTOB3KIQEaghJKkgFF5iCpqJPfZcrV2M5EXsrlfY1dGuPUQg16DemBFWNIpmLoPb5je+rfMzXJhJvgBujnJzTZ4IVGer7So5Nu2YpsVGYTwfUfbiqih0ZO51YDggy7MGJKtqBDAEY8fE+G4ghB8+3BOF4xkuPq5m5mK9Wj0rWy+a2Qy77ZvfA3+golf1SK667CEC8WvAmiTBH6gBd588B0vowsQAujCMwniKLV8tIlB5fNoslPklhutq5lfWpYcI5BLQnZoNEahTW9alehGBXAK6U7MhAnVqy7pULyKQS0B3ajZEoI5qWVxS5ZFwnYd7lXIxK/cq1cU54VZe/HMRACKQi2A3PivMILJbG3nOb1coNBGoAkAUXB4BIlB5fCi0AgJEoAoAUXB5BIhA5fFpWCgWrWRsHeRt77q3irqGDBGoYRQpK5jdDR2ENxaed/ZapoldImyRnzcty1SFCFQGnAYGYecXuxva8SPNLRswqJC3dI2v1PLFIwKVx6cxobjTR5awhZnvjA3bJmtotsnV81AlAIhAlRBqSLiAre9SIISjOBzFW4Zh5nO25lxLzVFuWVE8K1A2IwpcRwB2LrouRWG3zXPtbNg22XTahB9qxkuX7CAi0Hq7uvbbtkWvJIV8gpenBY3i44YyK1+wderCXGvL5mRki6os9wVBIL5aAp0XHMfAcwPTa3xF7wwUaaCdsWlMCOvB4AWhNwwjmmczw2NeUTeTObsAG8i9ZnUvp8Y0RxtKRRemKN6+PhEE4skgHJcuGJkcDt57BPfmE4lAblMQC+a4+F3pHxRwhovfg1PSRipppFPO9eP85FaSRASqhBDfcHZiy8YUotzbJzKfztweTCJqiZiRSTGJXAd35YtIBCqPD+9QqB8F3jD75P5ejpfrMFaahh6NGfDd6e5DBHIVb5wZFVRFGYzIcKfKT09gyIUxvL6aNJKcb0SsiA4RqCJEXCPYtqSo3sEhdGF8F8Jw0l6Pxq0813uAqqg6EagKkHhGscVgQNm7Vw7BHy+3uRooNj22qkdXoYc4KrZq6k0EqgYlTnFgQUuiMhTx7R9mbqA4PpatLS1rK6u4kowfLasqHxGoKpj4RIIF7fX69o/6Dx3geC8TLGjL0Ivzy/qK47zcvTkghgoRiA83qpNiw4uq79B+ZWiIpwFk22Y6UZxfYBa0u+whAlXX7vxiqSNDwRPHpECQn0gMwOziymphbg57ORwDiJtpVU0hSQNVgxKPODCA4APz8AH/sWNwJcZD4poMXOGrLSwV55esosbmllzlD3VhHFuyjCgMkyxL7gv7jx/BEIxdC8fvwc0b+Z+ntcVVj2Hz7BmrKyHPmlSXYzfGYpaJKPgOjIZOn5TDYY4QsAF8IpmbnMJPjlPb1ZeQCFQ9VnXEtGwpGAidORl867jEdQAPxVacnc1PTpvpPF/FVmVtiUBVAlVfNMFWR4d63j2rjIzWJ+jN1LZWzExMFBcW+Tp8fTObnb/ztOZ2zqWLQ9jyu0f0+3rOvR08c0ry+XhiwSago9mHE/pq3G3jeb0apIHWkWjEb4c9WLLwH97X9/FF/6HDfI1cHMPIvngBA8jKFZpiAAEzIlAjiLNBJlYveoPhS+/3nD8nBQIbAjh8NLKZzPjTwtySbbjo0GVzwYlAm/Hg+8324B7u0LnTA7/6zLd/P99eBuoH5nNm/DHurmPzh/w2h9SEAdlANcFVdWTWeUH5SIHTR/f84cuec+8ICs8NrCgH5p3BntzEFK6va1b/hWIQgarmRG0RsXAq+g6NDP7+cuSTD9nun9qSV4iN0bu+spK6cx9X0DPJTVI/yJkIVKGpag5moy7bI8v+4wf3/PPlgd9cVoaHuc/Q4ABGdmIi8/i5lSs2kT1EoJrpUS4B/BM6PZcUUINnTw7+4bcDn3/qG93Pd+WL0ROrp9GV5E93sP4FVcSdneXquCWMNNAWSHb1glEHdzfJkjo0GL747sCXl3svfOAdGGxE6zL18+hJ+t64mcrsqrA8ExGBakTTUTKv07B5HVzchOtxZEneOxg8cTTy8aXejy4E3noLg3a+w65SpmztYmEhcf3H/KtZ27T4Tiy9rlf1H4hA1WOFmMzAYT+YL12M0QWoHDHkV4b6/ceP9rz7NiZ7Qm+f9vZGGqF4SgU1c9n02Fjy1j0j7ez+aZ75XCpPRxEIJ3qZEQKzoHZYS7ZviSElaNZ/sjk6hzhsFzxzDAXSeH04XSpHwr7RYd/hg8ETR4KnTmGjqtwXgcWzi9zX86rwGy6kCjOzsas3irOLArY/c90WUiHvHYI7h0D4oxd8XjHo9Zhy7WNmpksw6bdFc8ATlBeMgTNDHGgXVVXq8cnhoDfSj22p6r5h/+EDvv3gTZ+o+vieNN22vfRkIvHDj+k7D9jaRe1/JNvKrPNlpxBI8KBRey+8B68Xzrp0jRSCqzBolIAfrgs3ASqJ2H7KnBmyC5F7JL9PDPqkkB+uEbx9/ZIfLlocfeNKW1paMfvkaey777WlqNOBtsQqwma8NoHXXl8EdWTfnj/+cSCPq5BrLzl6HQkdk/xmpwBiKQobh4uiiL4Jp9lLXGE7R/G/ew9s58LsXOzK1ez4hONCys3My1WzQwgEONGJqEPDr82VcpXePmyHJsFrMJIFuqJntisb8tcT8fiNm7Er141k84fuG8vYIQRC4663//rvjbWs83MDRFZfIswbwHlv+v5Y9JvvitOLDpubWqDNRW+JfnRzkejbJgSw6p6bmFj9328zD56wzuv1X8qmWE37QgRqGvTVZMxMn5np1b/8X+L6LTNVOvZVTTr34hCB3MO61pzYmtfyUuy7q9Fvv9cWY7sZHNSaZe3xiUC1Y+ZWCj0ei1+5tvL1N4VXs2xuApZPi/VfQKJTjGi3GtWlfGwb21UTN24u/eefck8mYfpsmeF0qSAVsyECVYTI7QjouYxUKv73vy/++3+UDOeWZQ+gIQK5zY8y+bEZUJzUWV2JX7+59NV/pe88tPM47t7SZgYRqEyDuh1kG4YGq/nKVdg96YdP7WbvNqym/kSgalBqeBx22bKm56cmY3/92+o3V9hWeVy609q6pwQKEajh5KgmAzOTSY+Pr/75r/GrN4szi3B12Mp2z8YaEYE2ouH2Zxg9tqYVF+aTt+9Gv72Suj1mxFKY72kX9gAvIpDbpCnlx6gDiye6mn3yJPH9D4mbt/KTMzY8RGGmp/Ume8pgRAQqA06jgrCxEFvDci9eJG/fw+5m7NBgyxR42o09KDIRqFEs2SoXWsfSNFyJUpieTt9/kLhxK/PoGVyrMt+8bLfs1hRt8IYI5E4j2UYup8dihemZ9Pij1K372cfPNHjl1djtgm1k8WwFiwi0FRNubzCnjEu4McLSo9Hs88nMw/H0gyf5yVewlLE6waYN28rc2RYXItC2sNTxEqQxdHRVVi6nxWLFuYXss4nMo4nc81fa4oqZycEVC+usmK3cnp3WZmyaSqB2RpDpj9JjW5i2sUEa3bCKRZg4WIsozC8WXk1D6+RfTuvLMTObxzyhc+bIoU07V3y92mu/m0Mg6HZslbJ13ZZkdpKrLR4QxTIxY8zoYhoWfDrhp26YuZwRj2nRFW1ptTi/oi2vaCv4vKLHUrg7h00osxriH6jTZkP0apqlKQQSMOFRmJpN3xnD9emtuU9qK3ZWIY/7AC29aOXzuFnSTGeMVMaIp414BhyCtx4zkzXTOdx8C3phoO7BiWec3FjbxNNBOmczNMK1I+c3v2n4N2gfUfHK/X1enOESxHYhENQPLOI1DWTozAo2DDh3YpfcQsc4SnWtLo6mcQydTrByyhOiCRoImhzDV21hWZtfKl+41gtdm63Zwgv2HmfI2FxOx+qa7VujCQRiBSnBvX2R6G07IdDSm5XaCchuLSsRqFtbnlO9iUCcgOxWMUSgbm15TvUmAnECslvFEIG6teU51ZsIxAnIbhVDBOrWludUbyIQJyC7VQwRqFtbnlO9iUCcgOxWMUSgbm15TvUmAnECslvFEIG6teU51ZsIxAnIbhVDBOrWludUbyIQJyC7VQwRqFtbnlO9iUCcgOxWMUSgbm15TvUmAnECslvFEIG6teU51ZsIxAnIbhVDBOrWludU7/8HUfRyJO90fdMAAAAASUVORK5CYII=' },
 };
@@ -674,6 +758,7 @@ if (stijl) Object.assign(DEMO, { kleur: stijl.kleur, logo: stijl.logo, logoNaam:
 if (params.get('plaats')) {
   DEMO.plaats = params.get('plaats').slice(0, 40);
   DEMO.kavels.forEach((k) => { delete k.plaats; delete k.plek; });
+  VEILINGEN.forEach((v) => (v.plaats = DEMO.plaats));
 }
 if (/^[0-9a-f]{6}$/i.test(params.get('kleur') || '')) DEMO.kleur = '#' + params.get('kleur');
 const STANDAARD = 'Jouw Veilinghuis';
@@ -837,6 +922,10 @@ const lots = DEMO.kavels.map((k, i) => ({
   ],
 }));
 let filter = 'all';
+// Welke veiling open is; null is het startscherm met alle veilingen.
+let veiling = null;
+const overview = () => filter === 'all' && veiling === null && !query.trim() && !soorten.size && !prijsklasse;
+const inAuction = () => filter === 'all' && veiling !== null;
 // Filters uit het filtervenster, en de formatie van de kavels.
 let soorten = new Set();
 let prijsklasse = '';
@@ -903,6 +992,7 @@ function visible() {
   let list = lots.filter((l) => !words || `${l.titel} ${l.soort} ${l.tekst} ${CATEGORIE[l.soort] || ''}`.toLowerCase().includes(words));
   if (soorten.size) list = list.filter((l) => soorten.has(l.soort));
   if (prijsklasse) { const [, lo, hi] = PRIJS[prijsklasse]; list = list.filter((l) => l.bod >= lo && l.bod < hi); }
+  if (inAuction()) list = list.filter((l) => l.veiling === veiling);
   if (filter === 'fav') list = list.filter((l) => l.fav);
   if (filter === 'soon') list = list.filter((l) => !l.closed && left(l) < 300);
   if (filter === 'mine') list = list.filter((l) => l.mine);
@@ -931,7 +1021,7 @@ function render() {
               ${stateLine(lot)}
             </div>
           </article>`;
-  const locateHtml = !lots.some((l) => l.plek) || query.trim() || (filter !== 'all' && filter !== 'near') ? ''
+  const locateHtml = !lots.some((l) => l.plek) || inAuction() || query.trim() || (filter !== 'all' && filter !== 'near') ? ''
     : !position ? `<button class="locate mini" data-locate>${PIN}<span>Toon de afstand tot elke kavel <small>· voorbeeld</small></span></button>`
     : `<div class="locate mini note">${PIN}<span>Afstand vanaf ${VOORBEELD.naam} <small>· voorbeeld</small></span></div>`;
   const heroCard = (hero) => `<article class="hero${won(hero) ? ' won' : ''}" data-open="${hero.id}">
@@ -957,15 +1047,47 @@ function render() {
       + (active.length ? `<h2 class="sect">Je biedt mee <span>${active.length}</span></h2>` + block(active) : '')
       + (paid.length ? `<h2 class="sect">Betaald <span>${paid.length}</span></h2>` + block(paid) : '');
   }
+  const hhmm = (at) => new Intl.DateTimeFormat('nl-NL', { hour: '2-digit', minute: '2-digit' }).format(at);
+  const CHEV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg>';
+  const auctionLots = (i) => lots.filter((l) => l.veiling === i);
+  const nextClosing = (i) => auctionLots(i).filter((l) => !l.closed).sort((a, b) => a.endsAt - b.endsAt)[0] || auctionLots(i)[0];
+  const mosaic = (soorten3, extra = '') => `<div class="art amosaic">${soorten3.slice(0, 3).map((s) => { const l = lots.find((k) => k.soort === s); return `<div style="background:${l ? l.achtergrond : '#e9e7e2'}"><img src="${FOTO[s][0]}" alt="" decoding="async"${l && l.heel ? ' style="object-fit:contain;padding:6%"' : ''}></div>`; }).join('')}${extra}</div>`;
+  function auctionCard(v, i) {
+    if (v.binnenkort) return `<article class="auction soon">${mosaic(v.omslag, '<span class="badge">Binnenkort</span>')}
+        <div class="abody"><h3>${esc(v.naam)}</h3><div class="meta">${v.aantal} kavels · ${esc(v.plaats)}</div>
+          <div class="afoot"><span style="color:var(--inkt)">${v.binnenkort}</span><button class="remind${v.herinner ? ' on' : ''}" data-remind="${i}">${v.herinner ? 'Herinnering aan' : 'Herinner mij'}</button></div></div></article>`;
+    const ls = auctionLots(i);
+    const first = nextClosing(i);
+    const mine = ls.filter((l) => l.mine && !l.closed).length;
+    return `<article class="auction" data-veiling="${i}">${mosaic(ls.map((l) => l.soort), `<span class="badge"><i></i>${left(first) < 600 ? 'Sluit nu' : 'Loopt'}</span>${clock(first)}`)}
+        <div class="abody"><h3>${esc(v.naam)}</h3><div class="meta">${ls.length} kavels · ${esc(v.plaats)} · ${v.kijkdag}</div>
+          <div class="aline">${ICON.clock}Kavels sluiten één voor één, vanaf ${hhmm(first.endsAt)}</div>
+          <div class="afoot"><span>Bekijk alle ${ls.length} kavels</span>${mine ? `<small>Je biedt op ${mine}</small>` : CHEV}</div></div></article>`;
+  }
+  function auctionsView() {
+    const now = VEILINGEN.map((v, i) => [v, i]).filter(([v]) => !v.binnenkort);
+    const soon = VEILINGEN.map((v, i) => [v, i]).filter(([v]) => v.binnenkort);
+    return `<h2 class="sect">Nu te bieden <span>${now.length}</span></h2>` + now.map(([v, i]) => auctionCard(v, i)).join('')
+      + (soon.length ? `<h2 class="sect">Binnenkort <span>${soon.length}</span></h2>` + soon.map(([v, i]) => auctionCard(v, i)).join('') : '');
+  }
+  function auctionHead() {
+    const v = VEILINGEN[veiling];
+    const first = nextClosing(veiling);
+    return `<div class="vhead"><button class="back" data-back><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg>Alle veilingen</button>
+      <h2>${esc(v.naam)}</h2><p>${auctionLots(veiling).length} kavels · ${esc(v.plaats)} · ${v.kijkdag}</p>
+      <div class="aline">${ICON.clock}Kavels sluiten één voor één, vanaf ${hhmm(first.endsAt)}</div></div>`;
+  }
   const tail = `<p class="credit">${credits()}</p>` + (brandLogo() ? `<p class="credit">${esc(logoNote())}</p>` : '');
-  $('list').innerHTML = !hero
+  const head = inAuction() ? auctionHead() : '';
+  $('chips').classList.toggle('ov', overview());
+  $('list').innerHTML = overview() ? auctionsView() + tail : head + (!hero
     ? `<div class="empty">${empty}</div>`
     : filter === 'mine'
     ? mineView() + tail
     : formatie !== 'groot'
     ? locateHtml + `<div class="grid${formatie === 'lijst' ? ' lijst' : ''}">${shown.map(lotCard).join('')}</div>` + tail
-    : shown.map(heroCard).join('').replace('</article>', '</article>' + locateHtml) + tail;
-  $('tcount').textContent = `${shown.length} ${shown.length === 1 ? 'kavel' : 'kavels'}`;
+    : shown.map(heroCard).join('').replace('</article>', '</article>' + locateHtml) + tail);
+  $('tcount').textContent = overview() ? `${VEILINGEN.filter((v) => !v.binnenkort).length} veilingen` : `${shown.length} ${shown.length === 1 ? 'kavel' : 'kavels'}`;
   $('fcount').textContent = activeFilters() || '';
   const tags = activeTags();
   $('actief').innerHTML = tags.map(([kind, value, label]) => `<button class="tag" data-remove="${kind}:${value}" aria-label="${esc(label)} weghalen">${esc(label)}${ICOON.kruis}</button>`).join('') + (tags.length > 1 ? '<button class="tag alles" data-clear>Wis alles</button>' : '');
@@ -995,8 +1117,8 @@ function renderDetail() {
   $('detail').innerHTML = `
     <a class="pickup" href="${mapLink(lot)}" target="_blank" rel="noopener">${PIN}<span>Ophalen in ${esc(place(lot))}<small>${far(lot) || 'Bekijk een voorbeeldroute op de kaart'}</small></span><em>Route<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></em></a>
     <div class="title">${esc(lot.titel)}</div>
-    <div class="meta">Kavel ${lot.nr} · ${estimate(lot)}</div>
-    <div class="meta">${lot.biedingen} biedingen · laatste bod <span data-ago="${lot.history[0].at}">${ago(lot.history[0].at)}</span></div>
+    <div class="meta">Kavel ${lot.nr} · ${esc(VEILINGEN[lot.veiling].naam)}</div>
+    <div class="meta">${estimate(lot)} · ${lot.biedingen} biedingen · laatste bod <span data-ago="${lot.history[0].at}">${ago(lot.history[0].at)}</span></div>
     <p class="text">${esc(lot.tekst)}</p>
     <div class="panel">
       <div class="figures" style="margin-top:0"><div><div class="label">Hoogste bod</div><span class="price" data-price="${lot.id}">${euro(lot.bod)}</span></div>${clock(lot)}</div>
@@ -1188,6 +1310,20 @@ $('app').addEventListener('click', (event) => {
   const card = event.target.closest('[data-open]');
   const tab = event.target.closest('[data-filter]');
   if (event.target.closest('[data-locate]')) return locate();
+  const remind = event.target.closest('[data-remind]');
+  if (remind) {
+    const v = VEILINGEN[remind.dataset.remind];
+    v.herinner = !v.herinner;
+    render();
+    return toast(v.herinner ? 'Je krijgt een melding zodra deze veiling opent' : 'Herinnering staat uit');
+  }
+  const auction = event.target.closest('[data-veiling]');
+  if (auction || event.target.closest('[data-back]')) {
+    veiling = auction ? Number(auction.dataset.veiling) : null;
+    fresh = true;
+    $('list').scrollTop = 0;
+    return render();
+  }
   const show = event.target.closest('[data-show]');
   const cat = event.target.closest('[data-cat]');
   const priceBand = event.target.closest('[data-prijs]');
@@ -1236,6 +1372,8 @@ $('app').addEventListener('click', (event) => {
   if (card) return openLot(Number(card.dataset.open));
   if (tab) {
     if (tab.dataset.filter === 'near' && !position) { wantNear = true; return locate(); }
+    // Nog een keer op Veilingen tikken brengt je terug naar alle veilingen.
+    if (tab.dataset.filter === 'all' && filter === 'all') veiling = null;
     filter = tab.dataset.filter;
     fresh = true;
     $('list').scrollTop = 0;
