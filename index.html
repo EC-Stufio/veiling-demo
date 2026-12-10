@@ -208,6 +208,19 @@
   .state.lead { color: var(--merk); }
   .state.out { color: var(--heet); }
   .state.won { color: var(--goed); }
+  .hero .body > .state { display: flex; margin-top: 8px; }
+  .state.min { margin-top: 4px; color: #a16207; font-weight: 600; }
+  .state.min.ok { color: var(--goed); }
+  .estimate { margin-top: 2px; font-size: 12.5px; color: var(--grijs); }
+  .followers { display: flex; align-items: center; gap: 7px; margin-top: 10px; font-size: 13px; font-weight: 600; color: var(--grijs); }
+  .followers svg { width: 16px; height: 16px; color: var(--merk); fill: var(--merk); }
+  .sect { display: flex; align-items: baseline; justify-content: space-between; margin: 18px 2px 10px; font-size: 16px; font-weight: 800; }
+  .sect:first-child { margin-top: 4px; }
+  .sect span { font-size: 13px; font-weight: 600; color: var(--grijs); }
+  .paysum { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; padding: 14px; border-radius: 18px; background: var(--kaart); box-shadow: 0 1px 0 var(--lijn); }
+  .paysum b { display: block; font-size: 20px; }
+  .paysum small { font-size: 12.5px; color: var(--grijs); }
+  .paysum .cta { width: auto; margin: 0; padding: 0 18px; }
   .hero.won, .lot.won { box-shadow: 0 0 0 2px var(--goed), 0 10px 26px rgba(21,128,61,.14); }
   .badge.won { background: var(--goed); }
   .badge.won i { background: #fff; animation: none; }
@@ -801,14 +814,20 @@ const ART = {
 
 // ---------- de stand van de veiling ----------
 const start = Date.now();
+const nice = (n) => (n < 1000 ? Math.round(n / 25) * 25 : n < 10000 ? Math.round(n / 100) * 100 : Math.round(n / 500) * 500);
 const lots = DEMO.kavels.map((k, i) => ({
   ...k,
   id: i,
   begin: { bod: k.bod, biedingen: k.biedingen },
   endsAt: start + k.duur * 1000,
   mine: k.vanMij ? 'lead' : null,
-  fav: false,
+  // Waar je op hebt geboden, staat ook bij Bewaard.
+  fav: Boolean(k.vanMij),
   closed: false,
+  // Richtprijs van het veilinghuis, een minimumprijs bij een paar kavels, en hoeveel mensen de kavel volgen.
+  schatting: k.schatting || [nice(k.bod * 0.95), nice(k.bod * 1.7)],
+  minimum: k.minimum !== undefined ? k.minimum : i % 2 ? nice(k.bod * 1.12) : null,
+  volgers: k.volgers || 9 + k.biedingen * 2,
   history: [
     { who: k.vanMij ? 'Jij' : `Bieder ${17 + i * 6}`, amount: k.bod, at: start - (3 + i * 4) * 60000 },
     { who: `Bieder ${9 + i * 4}`, amount: k.bod - step(k.bod), at: start - (34 + i * 13) * 60000 },
@@ -825,7 +844,9 @@ const CATEGORIE = { horloge: 'Horloges', schilderij: 'Schilderijen', stoel: 'Meu
 const PRIJS = { laag: ['Tot € 1.000', 0, 1000], midden: ['€ 1.000 tot € 5.000', 1000, 5000], hoog: ['Boven € 5.000', 5000, Infinity] };
 const SORTEER = { sluit: ['Sluit het eerst', (a, b) => a.endsAt - b.endsAt], laag: ['Laagste bod', (a, b) => a.bod - b.bod], hoog: ['Hoogste bod', (a, b) => b.bod - a.bod], populair: ['Meeste biedingen', (a, b) => b.biedingen - a.biedingen] };
 const TONEN = [['all', 'Alle kavels'], ['soon', 'Sluit binnen 5 minuten'], ['near', 'Dichtbij'], ['mine', 'Mijn biedingen'], ['fav', 'Bewaard']];
-const activeFilters = () => (filter !== 'all' ? 1 : 0) + soorten.size + (prijsklasse ? 1 : 0) + (sorteer !== 'sluit' ? 1 : 0);
+// Bewaard en Mijn kavels zijn tabbladen, geen filters: die tellen hier niet mee.
+const tabFilter = () => filter === 'fav' || filter === 'mine';
+const activeFilters = () => (filter !== 'all' && !tabFilter() ? 1 : 0) + soorten.size + (prijsklasse ? 1 : 0) + (sorteer !== 'sluit' ? 1 : 0);
 let query = '';
 let openId = null;
 let nextRival = start + 5200;
@@ -839,7 +860,21 @@ function clockText(lot) {
   if (s >= 3600) return `${Math.floor(s / 3600)} u ${Math.floor((s % 3600) / 60)} m`;
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 }
+const estimate = (lot) => `Schatting ${euro(lot.schatting[0])} – ${euro(lot.schatting[1])}`;
+function minimumLine(lot) {
+  if (!lot.minimum || lot.closed) return '';
+  return lot.bod >= lot.minimum
+    ? `<span class="state min ok">${ICON.check}Minimumprijs bereikt</span>`
+    : `<span class="state min">${ICON.alert}Minimumprijs nog niet bereikt</span>`;
+}
+// Na betalen: wanneer en waar je de kavel ophaalt.
+function pickupMoment() {
+  const d = new Date(); d.setDate(d.getDate() + 2);
+  while (d.getDay() === 0 || d.getDay() === 6) d.setDate(d.getDate() + 1);
+  return new Intl.DateTimeFormat('nl-NL', { weekday: 'long', day: 'numeric', month: 'long' }).format(d) + ', 10:00–14:00';
+}
 function stateLine(lot) {
+  if (won(lot) && lot.paid) return `<span class="state won">${ICON.check}Betaald · ophalen ${pickupMoment()} in ${esc(place(lot))}</span>`;
   if (won(lot)) return `<span class="state won">${ICON.check}Gewonnen, deze kavel is van jou</span>`;
   if (lot.mine === 'lead') return `<span class="state lead">${ICON.check}${lot.max ? `Bovenaan, automatisch tot ${euro(lot.max)}` : 'Jij hebt het hoogste bod'}</span>`;
   if (lot.mine === 'out') return `<span class="state out">${ICON.alert}Je bent overboden</span>`;
@@ -901,14 +936,30 @@ function render() {
         ${art(hero, `<span class="badge${won(hero) ? ' won' : ''}"><i></i>${won(hero) ? 'Gewonnen' : hero.closed ? 'Afgelopen' : left(hero) < 300 ? 'Sluit bijna' : 'Loopt nu'}</span>${fav(hero)}${clock(hero)}`)}
         <div class="body">
           <div class="title">${esc(hero.titel)}</div>
-          <div class="meta">${where(hero)}</div>
-          <div class="figures"><div><div class="label">Hoogste bod</div><span class="price" data-price="${hero.id}">${euro(hero.bod)}</span></div>${stateLine(hero)}</div>
+          <div class="meta">${where(hero)} · ${hero.volgers} volgen</div>
+          <div class="figures"><div><div class="label">Hoogste bod</div><span class="price" data-price="${hero.id}">${euro(hero.bod)}</span><div class="estimate">${estimate(hero)}</div></div></div>
+          ${stateLine(hero)}
+          ${minimumLine(hero)}
           ${cta(hero)}
         </div>
       </article>`;
+  const card = (lot, i) => (formatie === 'groot' ? heroCard(lot) : lotCard(lot, i));
+  const block = (list) => (formatie === 'groot' ? list.map(card).join('') : `<div class="grid${formatie === 'lijst' ? ' lijst' : ''}">${list.map(card).join('')}</div>`);
+  function mineView() {
+    const toPay = shown.filter((l) => won(l) && !l.paid);
+    const active = shown.filter((l) => !l.closed);
+    const paid = shown.filter((l) => won(l) && l.paid);
+    const total = toPay.reduce((sum, l) => sum + costs(l.bod).total, 0);
+    return (toPay.length ? `<h2 class="sect">Te betalen <span>${toPay.length}</span></h2>
+        <div class="paysum"><div><b>${euro(total)}</b><small>inclusief veilingkosten en btw</small></div>${toPay.length > 1 ? `<button class="cta pay" data-payall>Betaal alles</button>` : ''}</div>` + block(toPay) : '')
+      + (active.length ? `<h2 class="sect">Je biedt mee <span>${active.length}</span></h2>` + block(active) : '')
+      + (paid.length ? `<h2 class="sect">Betaald <span>${paid.length}</span></h2>` + block(paid) : '');
+  }
   const tail = `<p class="credit">${credits()}</p>` + (brandLogo() ? `<p class="credit">${esc(logoNote())}</p>` : '');
   $('list').innerHTML = !hero
     ? `<div class="empty">${empty}</div>`
+    : filter === 'mine'
+    ? mineView() + tail
     : formatie !== 'groot'
     ? locateHtml + `<div class="grid${formatie === 'lijst' ? ' lijst' : ''}">${shown.map(lotCard).join('')}</div>` + tail
     : shown.map(heroCard).join('').replace('</article>', '</article>' + locateHtml) + tail;
@@ -943,11 +994,14 @@ function renderDetail() {
     <a class="pickup" href="${mapLink(lot)}" target="_blank" rel="noopener">${PIN}<span>Ophalen in ${esc(place(lot))}<small>${far(lot) || 'Bekijk een voorbeeldroute op de kaart'}</small></span><em>Route<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></em></a>
     ${!position && lot.plek ? `<button class="locate" data-locate>${PIN}<span>Hoe ver is dat?<small>Tik voor een voorbeeld. In de echte app met je eigen locatie</small></span></button>` : ''}
     <div class="title">${esc(lot.titel)}</div>
-    <div class="meta">Kavel ${lot.nr} · ${lot.biedingen} biedingen · laatste bod <span data-ago="${lot.history[0].at}">${ago(lot.history[0].at)}</span></div>
+    <div class="meta">Kavel ${lot.nr} · ${estimate(lot)}</div>
+    <div class="meta">${lot.biedingen} biedingen · laatste bod <span data-ago="${lot.history[0].at}">${ago(lot.history[0].at)}</span></div>
     <p class="text">${esc(lot.tekst)}</p>
     <div class="panel">
       <div class="figures" style="margin-top:0"><div><div class="label">Hoogste bod</div><span class="price" data-price="${lot.id}">${euro(lot.bod)}</span></div>${clock(lot)}</div>
       ${stateLine(lot)}
+      ${minimumLine(lot)}
+      <div class="followers"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.400-7-10a4 4 0 0 1 7-2.600A4 4 0 0 1 19 10c0 5.600-7 10-7 10z"/></svg>${lot.volgers} mensen volgen deze kavel</div>
       ${done ? '' : `<div class="quick">${[2, 4, 8].map((m) => `<button data-bid="${lot.id}" data-times="${m}">+ ${euro(s * m)}</button>`).join('')}</div>`}
       ${cta(lot)}
       ${done ? '' : `<form class="own" data-own="${lot.id}" novalidate><label><b>€</b><input name="own" inputmode="numeric" autocomplete="off" placeholder="Eigen bedrag" aria-label="Eigen bedrag"></label><button type="submit">Bied</button></form>
@@ -1032,6 +1086,7 @@ function myBid(id, times, amount) {
   lot.mine = 'lead';
   // Wie biedt, wil de kavel volgen: hij komt vanzelf bij Bewaard, en het hartje in de tabbalk telt mee.
   const newlySaved = !lot.fav;
+  if (newlySaved) lot.volgers += 1;
   lot.fav = true;
   render();
   if (newlySaved) animate('#tabbar [data-filter="fav"]', 'saved');
@@ -1071,9 +1126,10 @@ let pushTimer, toastTimer;
 function showPush(lot, kind) {
   pushLot = { id: lot.id, kind };
   const isWon = kind === 'won';
+  const titles = { won: 'Gefeliciteerd, gewonnen!', out: 'Je bent overboden', soon: 'Sluit binnen een minuut' };
   const mark = brandLogo() ? `<div class="logo has-logo"><img src="${brandLogo()}" alt=""></div>` : `<div class="logo">${esc(DEMO.bedrijf.trim().charAt(0).toUpperCase())}</div>`;
   $('push').innerHTML = `${mark}
-    <div class="txt"><b>${isWon ? 'Gefeliciteerd, gewonnen!' : 'Je bent overboden'} <span>nu</span></b>${esc(lot.titel)} ${isWon ? 'is van jou voor' : 'staat op'} ${euro(lot.bod)}.</div>
+    <div class="txt"><b>${titles[kind]} <span>nu</span></b>${esc(lot.titel)} ${isWon ? 'is van jou voor' : 'staat op'} ${euro(lot.bod)}.</div>
     <span class="go${isWon ? ' won' : ''}">${isWon ? 'Betaal' : 'Bied ' + euro(lot.bod + step(lot.bod))}</span>`;
   $('push').classList.add('on');
   animate('#bell', 'ring');
@@ -1157,12 +1213,18 @@ $('app').addEventListener('click', (event) => {
   }
   const stepTo = event.target.closest('[data-step]');
   if (stepTo) return $('track').scrollBy({ left: Number(stepTo.dataset.step) * $('track').clientWidth, behavior: 'smooth' });
+  if (event.target.closest('[data-payall]')) {
+    lots.filter((l) => won(l) && !l.paid).forEach((l) => (l.paid = true));
+    render();
+    return toast('Alles betaald. De facturen staan in je mail');
+  }
   const payNow = event.target.closest('[data-pay]');
   if (payNow) return pay(Number(payNow.dataset.pay));
   if (bid) return myBid(Number(bid.dataset.bid), Number(bid.dataset.times || 1));
   if (heart) {
     const lot = lots[heart.dataset.fav];
     lot.fav = !lot.fav;
+    lot.volgers += lot.fav ? 1 : -1;
     document.querySelectorAll(`[data-fav="${lot.id}"]`).forEach((el) => el.classList.toggle('on', lot.fav));
     const saved = lots.filter((l) => l.fav).length;
     $('favDot').textContent = saved || '';
@@ -1186,7 +1248,7 @@ $('bell').addEventListener('click', () => { filter = 'mine'; fresh = true; rende
 $('push').addEventListener('click', (event) => {
   if (!pushLot) return;
   const { id, kind } = pushLot;
-  if (kind === 'out' && event.target.closest('.go')) return myBid(id, 1);
+  if ((kind === 'out' || kind === 'soon') && event.target.closest('.go')) return myBid(id, 1);
   hidePush();
   openLot(id);
 });
@@ -1203,7 +1265,7 @@ const ICOON = {
 // De gekozen filters, als labels die je los kunt wegtikken.
 function activeTags() {
   const tags = [];
-  if (filter !== 'all') tags.push(['show', 'all', TONEN.find(([v]) => v === filter)[1]]);
+  if (filter !== 'all' && !tabFilter()) tags.push(['show', 'all', TONEN.find(([v]) => v === filter)[1]]);
   soorten.forEach((s) => tags.push(['cat', s, CATEGORIE[s] || s]));
   if (prijsklasse) tags.push(['prijs', prijsklasse, PRIJS[prijsklasse][0]]);
   if (sorteer !== 'sluit') tags.push(['sort', 'sluit', `Sorteren: ${SORTEER[sorteer][0].toLowerCase()}`]);
@@ -1294,11 +1356,14 @@ setInterval(() => {
       if (lot.mine === 'lead') { lot.reopenAt = Infinity; confetti(); render(); showPush(lot, 'won'); }
     } else if (lot.closed && now >= lot.reopenAt) {
       // De demo blijft lopen: een afgelopen kavel begint na een paar tellen opnieuw.
-      Object.assign(lot, { bod: lot.begin.bod, biedingen: lot.begin.biedingen, endsAt: now + Math.max(lot.duur, 90) * 1000, closed: false, mine: null });
+      Object.assign(lot, { bod: lot.begin.bod, biedingen: lot.begin.biedingen, endsAt: now + Math.max(lot.duur, 90) * 1000, closed: false, mine: null, herinnerd: false });
       lot.history = lot.history.filter((h) => h.who !== 'Jij').slice(-3);
       changed = true;
     }
   }
+  // Een bewaarde kavel waar je niet bovenaan staat, sluit bijna: één keer een herinnering.
+  const closing = lots.find((l) => !l.closed && l.fav && l.mine !== 'lead' && !l.herinnerd && l.endsAt - now <= 60000 && l.endsAt - now > 5000);
+  if (closing && !$('push').classList.contains('on')) { closing.herinnerd = true; showPush(closing, 'soon'); }
   if (now >= nextRival) {
     nextRival = now + 7000 + Math.random() * 6000;
     rivalBid(false);
