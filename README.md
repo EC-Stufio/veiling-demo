@@ -2,7 +2,7 @@
 
 Een klikbare demo van een veiling-app, gemaakt door Stufio. Eén los bestand: `index.html`.
 
-Per bedrijf pas je de demo aan in het adres:
+Een bezoeker kan naam en kleur zelf aanpassen: op een pc links naast de telefoon, op een telefoon onder Account. Het adres past zich dan aan, zodat de link hetzelfde laat zien. Je kunt het ook zelf in het adres zetten:
 
 - `?bedrijf=Naam` zet de naam van het bedrijf in de app
 - `&kleur=0d6b58` zet de huiskleur (zes tekens, zonder #)
