@@ -305,6 +305,24 @@
   .quick { display: flex; gap: 8px; margin-top: 14px; }
   .quick button { flex: 1; min-height: 46px; border-radius: 14px; font-size: 15px; font-weight: 700; color: var(--merk); background: var(--merk-zacht); transition: transform .16s var(--zacht); }
   .quick button:active { transform: scale(.94); }
+  /* Zelf een bedrag bieden, en automatisch bieden tot een maximum */
+  .own { display: flex; gap: 8px; margin-top: 10px; }
+  .own label { flex: 1; min-width: 0; display: flex; align-items: center; gap: 6px; height: 50px; padding: 0 12px; border-radius: 14px; background: var(--papier); box-shadow: inset 0 0 0 1px var(--lijn); transition: box-shadow .2s var(--zacht); }
+  .own label b { font-weight: 800; color: var(--grijs); }
+  .own input { flex: 1; min-width: 0; border: 0; background: transparent; font: inherit; font-size: 17px; font-weight: 700; color: var(--inkt); outline: none; }
+  .own input::placeholder { font-weight: 500; font-size: 15px; color: #9a9ea8; }
+  .own label:focus-within { box-shadow: inset 0 0 0 2px var(--merk); }
+  .own label.fout { box-shadow: inset 0 0 0 2px var(--heet); animation: shake .32s var(--zacht); }
+  .own button { flex: none; min-width: 96px; height: 50px; padding: 0 14px; border-radius: 14px; font-size: 15px; font-weight: 700; color: #fff; background: var(--inkt); transition: transform .16s var(--zacht); }
+  .own button:active { transform: scale(.95); }
+  .ownhint { margin: 6px 2px 0; font-size: 12px; line-height: 1.4; color: var(--grijs); }
+  .ownhint.fout { color: var(--heet); font-weight: 700; }
+  .auto { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--lijn); }
+  .auto h3 { margin: 0; font-size: 14px; font-weight: 800; }
+  .auto > p { margin: 3px 0 0; font-size: 12.5px; line-height: 1.4; color: var(--grijs); }
+  .autoon { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; padding: 8px 8px 8px 12px; border-radius: 14px; font-size: 14px; font-weight: 700; color: var(--merk); background: var(--merk-zacht); }
+  .autoon button { flex: none; min-height: 40px; padding: 0 12px; border-radius: 10px; font-size: 13px; font-weight: 700; color: var(--grijs); background: #fff; }
+  .autobadge { display: inline-grid; place-items: center; width: 16px; height: 16px; margin-left: 5px; border-radius: 4px; font-size: 10px; font-weight: 800; font-style: normal; color: #fff; background: var(--merk); vertical-align: 1px; }
   .costs { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--lijn); font-size: 13px; font-variant-numeric: tabular-nums; }
   .costs h3 { margin: 0 0 6px; font-size: 13px; font-weight: 700; }
   .costs div { display: flex; justify-content: space-between; gap: 10px; padding: 3px 0; color: var(--grijs); }
@@ -823,7 +841,7 @@ function clockText(lot) {
 }
 function stateLine(lot) {
   if (won(lot)) return `<span class="state won">${ICON.check}Gewonnen, deze kavel is van jou</span>`;
-  if (lot.mine === 'lead') return `<span class="state lead">${ICON.check}Jij hebt het hoogste bod</span>`;
+  if (lot.mine === 'lead') return `<span class="state lead">${ICON.check}${lot.max ? `Bovenaan, automatisch tot ${euro(lot.max)}` : 'Jij hebt het hoogste bod'}</span>`;
   if (lot.mine === 'out') return `<span class="state out">${ICON.alert}Je bent overboden</span>`;
   return '';
 }
@@ -919,6 +937,8 @@ function renderDetail() {
   const done = lot.closed || lot.mine === 'lead';
   const amount = done ? lot.bod : lot.bod + s;
   const c = costs(amount);
+  const typed = Object.fromEntries([...$('detail').querySelectorAll('input[name]')].map((i) => [i.name, i.value]));
+  const focused = document.activeElement && document.activeElement.closest('#detail') ? document.activeElement.name : null;
   $('detail').innerHTML = `
     <a class="pickup" href="${mapLink(lot)}" target="_blank" rel="noopener">${PIN}<span>Ophalen in ${esc(place(lot))}<small>${far(lot) || 'Bekijk een voorbeeldroute op de kaart'}</small></span><em>Route<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></em></a>
     ${!position && lot.plek ? `<button class="locate" data-locate>${PIN}<span>Hoe ver is dat?<small>Tik voor een voorbeeld. In de echte app met je eigen locatie</small></span></button>` : ''}
@@ -930,6 +950,11 @@ function renderDetail() {
       ${stateLine(lot)}
       ${done ? '' : `<div class="quick">${[2, 4, 8].map((m) => `<button data-bid="${lot.id}" data-times="${m}">+ ${euro(s * m)}</button>`).join('')}</div>`}
       ${cta(lot)}
+      ${done ? '' : `<form class="own" data-own="${lot.id}" novalidate><label><b>€</b><input name="own" inputmode="numeric" autocomplete="off" placeholder="Eigen bedrag" aria-label="Eigen bedrag"></label><button type="submit">Bied</button></form>
+      <p class="ownhint" data-hint="own">Vul zelf een bedrag in, minimaal ${euro(lot.bod + s)}.</p>`}
+      ${lot.closed ? '' : `<div class="auto"><h3>Automatisch bieden</h3><p>Geef je maximum op. De app biedt dan voor je, steeds één stap hoger dan de rest, tot dat bedrag. Niemand ziet je maximum.</p>
+        ${lot.max ? `<div class="autoon"><span>Aan, tot ${euro(lot.max)}</span><button data-maxoff="${lot.id}">Zet uit</button></div>` : `<form class="own" data-max="${lot.id}" novalidate><label><b>€</b><input name="max" inputmode="numeric" autocomplete="off" placeholder="Je maximum" aria-label="Je maximum"></label><button type="submit">Zet aan</button></form>
+        <p class="ownhint" data-hint="max">Minimaal ${euro(lot.mine === 'lead' ? lot.bod + s : lot.bod + s)}.</p>`}</div>`}
       <div class="costs">
         <h3>${lot.closed ? 'Wat je betaalt' : 'Wat je betaalt als je wint'}</h3>
         <div><span>${done ? 'Jouw bod' : 'Bod'}</span><span>${euro(amount)}</span></div>
@@ -939,7 +964,9 @@ function renderDetail() {
       </div>
       <div class="note">Een bod in de laatste minuut verlengt de kavel met een minuut.</div>
     </div>
-    <ul class="history">${lot.history.slice(0, 5).map((h, i) => `<li><span class="${h.who === 'Jij' ? 'me' : ''}">${h.who}<small data-ago="${h.at}">${ago(h.at)}</small></span><span>${euro(h.amount)}</span></li>`).join('')}</ul>`;
+    <ul class="history">${lot.history.slice(0, 5).map((h, i) => `<li><span class="${h.who === 'Jij' ? 'me' : ''}">${h.who}${h.auto ? '<em class="autobadge" title="Automatisch geboden">A</em>' : ''}<small data-ago="${h.at}">${ago(h.at)}</small></span><span>${euro(h.amount)}</span></li>`).join('')}</ul>`;
+  for (const input of $('detail').querySelectorAll('input[name]')) if (typed[input.name]) input.value = typed[input.name];
+  if (focused) { const input = $('detail').querySelector(`input[name="${focused}"]`); if (input) { input.focus(); input.setSelectionRange(input.value.length, input.value.length); } }
 }
 
 function renderGallery(lot) {
@@ -984,11 +1011,14 @@ function animate(selector, cls) {
 }
 
 // ---------- bieden ----------
-function placeBid(lot, who, times = 1) {
-  if (lot.closed) return false;
-  lot.bod += step(lot.bod) * times;
+// Een bedrag invullen mag in elke schrijfwijze: 1500, 1.500, € 1.500 of 1500,00.
+const parseAmount = (value) => { const n = Number(String(value).replace(/,\d*$/, '').replace(/[^\d]/g, '')); return Number.isFinite(n) && n > 0 ? n : null; };
+function placeBid(lot, who, times = 1) { return placeBidAt(lot, who, lot.bod + step(lot.bod) * times); }
+function placeBidAt(lot, who, amount, auto = false) {
+  if (lot.closed || amount <= lot.bod) return false;
+  lot.bod = amount;
   lot.biedingen += 1;
-  lot.history.unshift({ who, amount: lot.bod, at: Date.now() });
+  lot.history.unshift({ who, amount: lot.bod, at: Date.now(), auto });
   const extended = left(lot) < 60;
   if (extended) lot.endsAt = Date.now() + 60000;
   render();
@@ -996,9 +1026,9 @@ function placeBid(lot, who, times = 1) {
   if (extended) animate(`[data-clock="${lot.id}"]`, 'flash');
   return true;
 }
-function myBid(id, times) {
+function myBid(id, times, amount) {
   const lot = lots[id];
-  if (lot.mine === 'lead' || !placeBid(lot, 'Jij', times)) return;
+  if (lot.mine === 'lead' || !placeBidAt(lot, 'Jij', amount ?? lot.bod + step(lot.bod) * (times || 1))) return;
   lot.mine = 'lead';
   // Wie biedt, wil de kavel volgen: hij komt vanzelf bij Bewaard, en het hartje in de tabbalk telt mee.
   const newlySaved = !lot.fav;
@@ -1007,7 +1037,7 @@ function myBid(id, times) {
   if (newlySaved) animate('#tabbar [data-filter="fav"]', 'saved');
   animate(`[data-price="${lot.id}"]`, 'bump');
   animate(`.cta[data-bid="${lot.id}"]`, 'done');
-  toast(`Je bod van ${euro(lot.bod)} staat bovenaan`);
+  toast(lot.max ? `Je bod van ${euro(lot.bod)} staat bovenaan · automatisch tot ${euro(lot.max)}` : `Je bod van ${euro(lot.bod)} staat bovenaan`);
   if (pushLot && pushLot.id === lot.id) hidePush();
   nextRival = Math.max(nextRival, Date.now() + 6500);
 }
@@ -1018,6 +1048,17 @@ function rivalBid(force) {
   if (!lot) return;
   const wasMine = lot.mine === 'lead' || (force && !mine.length);
   placeBid(lot, `Bieder ${10 + Math.floor(Math.random() * 80)}`);
+  const answer = lot.bod + step(lot.bod);
+  if (wasMine && lot.max && answer <= lot.max) {
+    setTimeout(() => {
+      if (!placeBidAt(lot, 'Jij', answer, true)) return;
+      lot.mine = 'lead';
+      render();
+      toast(`Automatisch voor je geboden: ${euro(answer)}`);
+    }, 900);
+    return;
+  }
+  if (wasMine && lot.max) { toast(`Je maximum van ${euro(lot.max)} is bereikt`); lot.max = null; }
   if (wasMine) {
     lot.mine = 'out';
     render();
@@ -1207,7 +1248,36 @@ function openTune(title, text) {
 }
 $('account').addEventListener('click', () => openTune('Account', 'In de echte app staan hier je gegevens, je facturen en je ophaalafspraken. In deze demo kun je hier de app aanpassen.'));
 $('tuneBtn').addEventListener('click', () => openTune('Pas de app aan', 'Zo ziet de app eruit met jullie eigen naam en kleur. Dit is een snelle schets. De echte app maken we veel beter en helemaal op maat.'));
-$('detail').addEventListener('click', (event) => { if (event.target.id === 'tuneDone' || event.target.id === 'filterDone') closeLot(); });
+$('detail').addEventListener('click', (event) => {
+  if (event.target.id === 'tuneDone' || event.target.id === 'filterDone') closeLot();
+  const off = event.target.closest('[data-maxoff]');
+  if (off) { lots[off.dataset.maxoff].max = null; renderDetail(); toast('Automatisch bieden staat uit'); }
+});
+// Eigen bedrag of maximum: eerst nakijken, bij een te laag bedrag een duidelijke melding bij het vak.
+$('detail').addEventListener('submit', (event) => {
+  event.preventDefault();
+  const form = event.target;
+  const isMax = form.dataset.max !== undefined;
+  const lot = lots[Number(isMax ? form.dataset.max : form.dataset.own)];
+  const input = form.querySelector('input');
+  const amount = parseAmount(input.value);
+  const min = lot.bod + step(lot.bod);
+  if (!amount || amount < min) {
+    const label = form.querySelector('label');
+    label.classList.remove('fout'); void label.offsetWidth; label.classList.add('fout');
+    const hint = $('detail').querySelector(`[data-hint="${isMax ? 'max' : 'own'}"]`);
+    hint.textContent = amount ? `Te laag: bied minimaal ${euro(min)}.` : `Vul een bedrag in, minimaal ${euro(min)}.`;
+    hint.classList.add('fout');
+    input.focus();
+    return;
+  }
+  input.value = '';
+  input.blur();
+  if (!isMax) return myBid(lot.id, 1, amount);
+  lot.max = amount;
+  if (lot.mine !== 'lead') myBid(lot.id, 1);
+  else { renderDetail(); toast(`Automatisch bieden staat aan tot ${euro(amount)}`); }
+});
 $('play').addEventListener('click', () => { rivalBid(true); nextRival = Date.now() + 9000; });
 document.addEventListener('keydown', (event) => { if (event.key === 'Escape') closeLot(); });
 
