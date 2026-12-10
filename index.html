@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="nl">
+<html lang="nl" class="laden">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -306,6 +306,12 @@
   .splash-name small { display: block; margin-top: 6px; font-size: 11px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; opacity: .78; animation: splashSmall .5s var(--zacht) .5s both; }
   .splash-bar { width: 124px; height: 4px; margin-top: 4px; overflow: hidden; border-radius: 2px; background: rgba(255,255,255,.26); animation: splashSmall .4s var(--zacht) .55s both; }
   .splash-bar i { display: block; width: 100%; height: 100%; border-radius: 2px; background: currentColor; transform-origin: left; animation: splashFill .7s cubic-bezier(.5, 0, .2, 1) .6s both; }
+  /* Tot het script de huisstijl heeft gezet blijft de pagina leeg: anders zie je heel even een kale app in de
+     verkeerde kleur voordat het laadscherm komt. Gaat er iets mis met het script, dan verschijnt hij na drie tellen toch. */
+  html.laden .stage { visibility: hidden; animation: toonToch 0s 3s forwards; }
+  @keyframes toonToch { to { visibility: visible; } }
+  /* Bij het allereerste openen staat het laadscherm er meteen; bij Opnieuw openen komt het zacht op over de app. */
+  .splash.direct { animation: none; }
   /* Wat straks tegelijk met het gordijn gaat bewegen, zet de browser tijdens het laadscherm al klaar als losse laag.
      Anders moet dat allemaal in het eerste beeldje van het gordijn, en dat hapert. */
   .splash-corners, .splash-bar, .splash-name small { will-change: opacity, transform; }
@@ -1079,7 +1085,7 @@ let opening = false;
 function playSplash(done, asked = false) {
   const splash = $('splash');
   // Wie minder beweging wil, slaat de opening over. Behalve als hij er zelf om vraagt met de knop.
-  if (!asked && matchMedia('(prefers-reduced-motion: reduce)').matches) return done();
+  if (!asked && matchMedia('(prefers-reduced-motion: reduce)').matches) { splash.classList.remove('direct'); return done(); }
   opening = true;
   const [main, kind] = splitName(DEMO.bedrijf);
   const mark = $('splashMark');
@@ -1136,6 +1142,7 @@ function leaveSplash(splash, done) {
     const finish = () => {
       if (!opening) return;
       splash.hidden = true;
+      splash.classList.remove('direct');
       running.forEach((animation) => animation.cancel());
       opening = false;
     };
@@ -1175,8 +1182,9 @@ $('welcomeName').addEventListener('keydown', (event) => { if (event.key === 'Ent
 const welcomeFirst = !params.get('bedrijf') && !kort;
 if (!welcomeFirst) fresh = false;
 render();
+document.documentElement.classList.remove('laden');
 if (welcomeFirst) showWelcome();
-else { paused = true; playSplash(resumeDemo); }
+else { paused = true; $('splash').classList.add('direct'); playSplash(resumeDemo); }
 </script>
 </body>
 </html>
