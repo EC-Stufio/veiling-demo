@@ -114,7 +114,7 @@
   .logo.has-logo { overflow: hidden; background: none; }
   .brand { flex: 1; min-width: 0; overflow-wrap: anywhere; }
   .brand b { display: block; font-size: 25px; font-weight: 800; line-height: 1.08; letter-spacing: -.025em; }
-  .brand small { display: block; margin-top: 4px; font-size: 10.500px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; opacity: .78; }
+  .brand small { display: block; margin-top: 4px; font-size: 10.500px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; opacity: .78; }
   .tunehead { display: none; flex: none; align-items: center; gap: 7px; height: 36px; padding: 0 12px 0 10px; border-radius: 99px; font-size: 13px; font-weight: 700; color: inherit; background: rgba(255,255,255,.17); box-shadow: inset 0 0 0 1px rgba(255,255,255,.22); transition: transform .16s var(--zacht); }
   .tunehead:active { transform: scale(.94); }
   .tunehead i { width: 13px; height: 13px; border-radius: 50%; background: conic-gradient(#ef4444, #f59e0b, #84cc16, #06b6d4, #3b82f6, #a855f7, #ef4444); box-shadow: 0 0 0 2px rgba(255,255,255,.7); }
@@ -124,6 +124,8 @@
   .bell.ring svg { animation: ring .7s var(--zacht); transform-origin: 50% 10%; }
   .dot { position: absolute; top: 7px; right: 7px; min-width: 17px; height: 17px; padding: 0 4px; border-radius: 9px; font-size: 11px; font-weight: 700; line-height: 17px; text-align: center; color: #fff; background: var(--heet); transform: scale(0); transition: transform .28s var(--veer); }
   .dot.on { transform: scale(1); }
+  .dot.savedcount { background: var(--merk); }
+  .tab.saved svg { animation: pop .45s var(--veer); }
 
   .search { flex: none; display: block; position: relative; margin: 14px 18px 10px; color: var(--inkt); }
   .search svg { position: absolute; left: 15px; top: 15px; width: 20px; height: 20px; color: var(--grijs); pointer-events: none; }
@@ -387,6 +389,7 @@
     .sheet { border-radius: 28px 28px 0 0; }
     .push { top: calc(10px + env(safe-area-inset-top)); }
     .tunehead { display: inline-flex; }
+    @media (max-width: 380px) { .brand small { font-size: 9.500px; letter-spacing: .1em; } .tunehead { padding: 0 10px 0 9px; } }
     .welcome { padding-top: calc(40px + env(safe-area-inset-top)); }
     .toast { bottom: calc(96px + env(safe-area-inset-bottom)); }
   }
@@ -453,7 +456,7 @@
 
       <nav class="tabbar" id="tabbar">
         <button class="tab on" data-filter="all"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m14 5 5 5M4 20l9-9M11 8l5 5M9 6l4-4 9 9-4 4z"/></svg>Veilingen</button>
-        <button class="tab" data-filter="fav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20s-7-4.400-7-10a4 4 0 0 1 7-2.600A4 4 0 0 1 19 10c0 5.600-7 10-7 10z"/></svg>Bewaard</button>
+        <button class="tab" data-filter="fav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20s-7-4.400-7-10a4 4 0 0 1 7-2.600A4 4 0 0 1 19 10c0 5.600-7 10-7 10z"/></svg>Bewaard<span class="dot savedcount" id="favDot"></span></button>
         <button class="tab" data-filter="mine"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg>Mijn kavels<span class="dot" id="mineDot"></span></button>
         <button class="tab" id="account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Account</button>
       </nav>
@@ -840,6 +843,9 @@ function render() {
     $(id).textContent = out || '';
     $(id).classList.toggle('on', out > 0);
   }
+  const saved = lots.filter((l) => l.fav).length;
+  $('favDot').textContent = saved || '';
+  $('favDot').classList.toggle('on', saved > 0);
   document.querySelectorAll('#chips [data-filter]').forEach((b) => b.classList.toggle('on', b.dataset.filter === filter));
   document.querySelectorAll('#tabbar .tab').forEach((b) => b.classList.toggle('on', b.dataset.filter === (filter === 'soon' || filter === 'near' ? 'all' : filter)));
   if (openId !== null) renderDetail();
@@ -933,7 +939,11 @@ function myBid(id, times) {
   const lot = lots[id];
   if (lot.mine === 'lead' || !placeBid(lot, 'Jij', times)) return;
   lot.mine = 'lead';
+  // Wie biedt, wil de kavel volgen: hij komt vanzelf bij Bewaard, en het hartje in de tabbalk telt mee.
+  const newlySaved = !lot.fav;
+  lot.fav = true;
   render();
+  if (newlySaved) animate('#tabbar [data-filter="fav"]', 'saved');
   animate(`[data-price="${lot.id}"]`, 'bump');
   animate(`.cta[data-bid="${lot.id}"]`, 'done');
   toast(`Je bod van ${euro(lot.bod)} staat bovenaan`);
@@ -1028,6 +1038,9 @@ $('app').addEventListener('click', (event) => {
     const lot = lots[heart.dataset.fav];
     lot.fav = !lot.fav;
     document.querySelectorAll(`[data-fav="${lot.id}"]`).forEach((el) => el.classList.toggle('on', lot.fav));
+    const saved = lots.filter((l) => l.fav).length;
+    $('favDot').textContent = saved || '';
+    $('favDot').classList.toggle('on', saved > 0);
     if (filter === 'fav') render();
     return;
   }
