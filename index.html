@@ -216,6 +216,9 @@
   .locate { display: flex; align-items: center; gap: 9px; width: 100%; min-height: 46px; margin: 8px 0 0; padding: 0 12px; border-radius: 14px; font-size: 13px; font-weight: 600; text-align: left; color: var(--merk); background: var(--merk-zacht); transition: transform .16s var(--zacht); }
   .locate:active { transform: scale(.97); }
   .locate svg { flex: none; width: 18px; height: 18px; }
+  .locate { padding-top: 7px; padding-bottom: 7px; line-height: 1.25; }
+  .locate small { display: block; font-size: 12px; font-weight: 500; opacity: .8; }
+  .locate.note { cursor: default; }
   .scroll > .locate { margin: 0 0 12px; }
   .title + .meta { margin-top: 3px; }
   .sheet .title { font-size: 21px; margin-top: 14px; }
@@ -514,7 +517,9 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&
 const euro = (n) => '€ ' + n.toLocaleString('nl-NL');
 const step = (bid) => (bid < 500 ? 10 : bid < 2000 ? 25 : 100);
 // Waar ligt de kavel, hoe ver is dat en hoe kom je er.
-let position = null; // [lat, lon] van de bezoeker; blijft in de browser en wordt nergens bewaard of verstuurd
+// De demo vraagt geen echte locatie: hij rekent vanaf een voorbeeldplaats en zegt dat erbij. In de echte app is dat de locatie van de gebruiker.
+const VOORBEELD = { naam: 'Amersfoort', plek: [52.1561, 5.3878] };
+let position = null; // [lat, lon] waar vanaf gerekend wordt, zodra de bezoeker om afstanden vraagt
 let wantNear = false;
 const place = (lot) => lot.plaats || DEMO.plaats;
 function km(lot) {
@@ -524,11 +529,13 @@ function km(lot) {
   const a = Math.sin((la2 - la1) / 2) ** 2 + Math.cos(la1) * Math.cos(la2) * Math.sin((lo2 - lo1) / 2) ** 2;
   return Math.round(6371 * 2 * Math.asin(Math.sqrt(a)));
 }
-const far = (lot) => (km(lot) === null ? '' : km(lot) < 1 ? 'vlak bij je' : `${km(lot)} km van je vandaan`);
+const far = (lot) => (km(lot) === null ? '' : `${km(lot)} km van je vandaan · voorbeeld vanaf ${VOORBEELD.naam}`);
 function mapLink(lot) {
+  // Een voorbeeldroute vanaf de voorbeeldplaats, zodat de kaart altijd een route laat zien.
   const apple = /iPhone|iPad|Macintosh/.test(navigator.userAgent) && 'ontouchend' in document;
+  const from = VOORBEELD.plek.join(',');
   const to = lot.plek ? lot.plek.join(',') : encodeURIComponent(place(lot));
-  return apple ? `https://maps.apple.com/?daddr=${to}` : `https://www.google.com/maps/dir/?api=1&destination=${to}`;
+  return apple ? `https://maps.apple.com/?saddr=${from}&daddr=${to}&dirflg=d` : `https://www.google.com/maps/dir/?api=1&origin=${from}&destination=${to}&travelmode=driving`;
 }
 const where = (lot) => `${esc(place(lot))}${km(lot) === null ? '' : ` · ${km(lot)} km`} · ${lot.biedingen} biedingen`;
 function ago(at) {
@@ -538,19 +545,12 @@ function ago(at) {
   return `${Math.floor(min / 60)} u${min % 60 ? ` ${min % 60} min` : ''} geleden`;
 }
 function locate() {
-  if (!navigator.geolocation) return toast('Locatie delen kan niet in deze browser');
-  navigator.geolocation.getCurrentPosition(
-    (pos) => {
-      position = [pos.coords.latitude, pos.coords.longitude];
-      if (wantNear) filter = 'near';
-      wantNear = false;
-      fresh = true;
-      render();
-      toast('Je ziet nu hoe ver elke kavel is');
-    },
-    () => { wantNear = false; toast('Locatie delen is niet gelukt of niet toegestaan'); },
-    { maximumAge: 600000, timeout: 10000 },
-  );
+  position = VOORBEELD.plek;
+  if (wantNear) filter = 'near';
+  wantNear = false;
+  fresh = true;
+  render();
+  toast(`Voorbeeld vanaf ${VOORBEELD.naam}`);
 }
 const PIN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.200 7-11a7 7 0 0 0-14 0c0 4.800 7 11 7 11z"/><circle cx="12" cy="10" r="2.500"/></svg>';
 function costs(bid) {
@@ -646,7 +646,9 @@ function render() {
     : 'Er sluit nu geen kavel binnen vijf minuten.';
   $('list').innerHTML = !hero
     ? `<div class="empty">${empty}</div>`
-    : (!position && filter === 'all' && !query.trim() && lots.some((l) => l.plek) ? `<button class="locate" data-locate>${PIN}Deel je locatie en zie hoe ver elke kavel is</button>` : '') +
+    : (!lots.some((l) => l.plek) || query.trim() || (filter !== 'all' && filter !== 'near') ? ''
+        : !position ? `<button class="locate" data-locate>${PIN}<span>Zie hoe ver elke kavel van je vandaan is<small>Tik voor een voorbeeld</small></span></button>`
+        : `<div class="locate note">${PIN}<span>Afstanden vanaf ${VOORBEELD.naam}, als voorbeeld<small>In de echte app gaat dit met je eigen locatie</small></span></div>`) +
       `<article class="hero${won(hero) ? ' won' : ''}" data-open="${hero.id}">
         ${art(hero, `<span class="badge${won(hero) ? ' won' : ''}"><i></i>${won(hero) ? 'Gewonnen' : hero.closed ? 'Afgelopen' : left(hero) < 300 ? 'Sluit bijna' : 'Loopt nu'}</span>${fav(hero)}${clock(hero)}`)}
         <div class="body">
@@ -690,8 +692,8 @@ function renderDetail() {
   const amount = done ? lot.bod : lot.bod + s;
   const c = costs(amount);
   $('detail').innerHTML = `
-    <a class="pickup" href="${mapLink(lot)}" target="_blank" rel="noopener">${PIN}<span>Ophalen in ${esc(place(lot))}<small>${far(lot) || 'Bekijk de route op de kaart'}</small></span><em>Route<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></em></a>
-    ${!position && lot.plek ? `<button class="locate" data-locate>${PIN}Hoe ver is dat? Deel je locatie</button>` : ''}
+    <a class="pickup" href="${mapLink(lot)}" target="_blank" rel="noopener">${PIN}<span>Ophalen in ${esc(place(lot))}<small>${far(lot) || 'Bekijk een voorbeeldroute op de kaart'}</small></span><em>Route<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></em></a>
+    ${!position && lot.plek ? `<button class="locate" data-locate>${PIN}<span>Hoe ver is dat?<small>Tik voor een voorbeeld. In de echte app met je eigen locatie</small></span></button>` : ''}
     <div class="title">${esc(lot.titel)}</div>
     <div class="meta">Kavel ${lot.nr} · ${lot.biedingen} biedingen · laatste bod <span data-ago="${lot.history[0].at}">${ago(lot.history[0].at)}</span></div>
     <p class="text">${esc(lot.tekst)}</p>
