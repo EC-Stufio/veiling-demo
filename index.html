@@ -490,7 +490,7 @@
         <button class="filterbtn" id="filterBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Filters<b class="fcount" id="fcount"></b></button>
         <span class="tcount" id="tcount"></span>
         <div class="layouts" role="group" aria-label="Formatie van de kavels">
-          <button class="on" data-layout="uitgelicht" aria-label="Eén groot, daaronder twee per rij"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="9" rx="2"/><rect x="4" y="15" width="7" height="6" rx="1.500"/><rect x="13" y="15" width="7" height="6" rx="1.500"/></svg></button>
+          <button class="on" data-layout="groot" aria-label="Groot, één per rij"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="8" rx="2"/><rect x="4" y="13" width="16" height="8" rx="2"/></svg></button>
           <button data-layout="raster" aria-label="Twee per rij"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.500"/><rect x="13" y="4" width="7" height="7" rx="1.500"/><rect x="4" y="13" width="7" height="7" rx="1.500"/><rect x="13" y="13" width="7" height="7" rx="1.500"/></svg></button>
           <button data-layout="lijst" aria-label="Lijst"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="5" height="5" rx="1.200"/><rect x="4" y="15" width="5" height="5" rx="1.200"/><path d="M12 6h8M12 9h5M12 17h8M12 20h5"/></svg></button>
         </div>
@@ -801,7 +801,7 @@ let filter = 'all';
 let soorten = new Set();
 let prijsklasse = '';
 let sorteer = 'sluit';
-let formatie = 'uitgelicht';
+let formatie = 'groot';
 const CATEGORIE = { horloge: 'Horloges', schilderij: 'Schilderijen', stoel: 'Meubels', zilver: 'Zilver', vaas: 'Aardewerk', graver: 'Bouwmachines', draaibank: 'Metaalbewerking', heftruck: 'Magazijn', machine: 'Horeca', bus: 'Voertuigen' };
 const PRIJS = { laag: ['Tot € 1.000', 0, 1000], midden: ['€ 1.000 tot € 5.000', 1000, 5000], hoog: ['Boven € 5.000', 5000, Infinity] };
 const SORTEER = { sluit: ['Sluit het eerst', (a, b) => a.endsAt - b.endsAt], laag: ['Laagste bod', (a, b) => a.bod - b.bod], hoog: ['Hoogste bod', (a, b) => b.bod - a.bod], populair: ['Meeste biedingen', (a, b) => b.biedingen - a.biedingen] };
@@ -859,7 +859,7 @@ function render() {
   const shown = visible();
   $('list').classList.toggle('fresh', fresh);
   fresh = false;
-  const [hero, ...rest] = shown;
+  const [hero] = shown;
   const empty = query.trim()
     ? `Geen kavel gevonden voor "${esc(query.trim())}".`
     : soorten.size || prijsklasse ? 'Geen kavels met deze filters.<br><button data-clear>Wis de filters</button>'
@@ -878,12 +878,7 @@ function render() {
   const locateHtml = !lots.some((l) => l.plek) || query.trim() || (filter !== 'all' && filter !== 'near') ? ''
     : !position ? `<button class="locate mini" data-locate>${PIN}<span>Toon de afstand tot elke kavel <small>· voorbeeld</small></span></button>`
     : `<div class="locate mini note">${PIN}<span>Afstand vanaf ${VOORBEELD.naam} <small>· voorbeeld</small></span></div>`;
-  const tail = `<p class="credit">${credits()}</p>` + (brandLogo() ? `<p class="credit">${esc(logoNote())}</p>` : '');
-  $('list').innerHTML = !hero
-    ? `<div class="empty">${empty}</div>`
-    : formatie !== 'uitgelicht'
-    ? locateHtml + `<div class="grid${formatie === 'lijst' ? ' lijst' : ''}">${shown.map(lotCard).join('')}</div>` + tail
-    :       `<article class="hero${won(hero) ? ' won' : ''}" data-open="${hero.id}">
+  const heroCard = (hero) => `<article class="hero${won(hero) ? ' won' : ''}" data-open="${hero.id}">
         ${art(hero, `<span class="badge${won(hero) ? ' won' : ''}"><i></i>${won(hero) ? 'Gewonnen' : hero.closed ? 'Afgelopen' : left(hero) < 300 ? 'Sluit bijna' : 'Loopt nu'}</span>${fav(hero)}${clock(hero)}`)}
         <div class="body">
           <div class="title">${esc(hero.titel)}</div>
@@ -891,10 +886,13 @@ function render() {
           <div class="figures"><div><div class="label">Hoogste bod</div><span class="price" data-price="${hero.id}">${euro(hero.bod)}</span></div>${stateLine(hero)}</div>
           ${cta(hero)}
         </div>
-      </article>` +
-      locateHtml +
-      `<div class="grid">${rest.map(lotCard).join('')}</div>` +
-      tail;
+      </article>`;
+  const tail = `<p class="credit">${credits()}</p>` + (brandLogo() ? `<p class="credit">${esc(logoNote())}</p>` : '');
+  $('list').innerHTML = !hero
+    ? `<div class="empty">${empty}</div>`
+    : formatie !== 'groot'
+    ? locateHtml + `<div class="grid${formatie === 'lijst' ? ' lijst' : ''}">${shown.map(lotCard).join('')}</div>` + tail
+    : shown.map(heroCard).join('').replace('</article>', '</article>' + locateHtml) + tail;
   $('tcount').textContent = `${shown.length} ${shown.length === 1 ? 'kavel' : 'kavels'}`;
   $('fcount').textContent = activeFilters() || '';
   const tags = activeTags();
